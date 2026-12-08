@@ -1,0 +1,80 @@
+{
+  "expo": {
+    "name": "AfterParty",
+    "slug": "afterparty",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "afterparty",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "in.afterparty.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Pick photos to add to your event album.",
+        "NSCameraUsageDescription": "Take photos for your event album.",
+        "NSContactsUsageDescription": "Invite guests from your contacts.",
+        "NSPhotoLibraryAddUsageDescription": "Save photos from the album to your phone."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#14100D",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "in.afterparty.app"
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#14100D",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-secure-store",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pick photos to add to your event album.",
+          "cameraPermission": "Take photos for your event album."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Invite guests from your contacts."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#FF6B3D"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "Save photos from the album to your phone."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false,
+      "reactCompiler": true
+    },
+    "extra": {
+      "apiUrl": "http://localhost:8000/api"
+    }
+  }
+}
