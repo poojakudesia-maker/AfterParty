@@ -1,0 +1,869 @@
+{
+ "themes": [
+  {
+   "id": "boho",
+   "label": "Boho",
+   "emoji": "🌾"
+  },
+  {
+   "id": "bollywood",
+   "label": "Bollywood",
+   "emoji": "🎬"
+  },
+  {
+   "id": "y2k",
+   "label": "Y2K",
+   "emoji": "💿"
+  },
+  {
+   "id": "minimal",
+   "label": "Minimal",
+   "emoji": "🤍"
+  },
+  {
+   "id": "desi-glam",
+   "label": "Desi Glam",
+   "emoji": "✨"
+  },
+  {
+   "id": "beach",
+   "label": "Beach",
+   "emoji": "🏖️"
+  }
+ ],
+ "decor": {
+  "boho": [
+   {
+    "title": "Pampas & macramé arch",
+    "text": "Dried grass, cream macramé and fairy lights behind the couple.",
+    "sw": [
+     "#E9D8C4",
+     "#C8A27A",
+     "#8A6A4A"
+    ]
+   },
+   {
+    "title": "Low floor seating",
+    "text": "Rugs, jute mats and big cushions around a low table.",
+    "sw": [
+     "#B5651D",
+     "#E3C9A8",
+     "#6B4F3A"
+    ]
+   },
+   {
+    "title": "Terracotta candle clusters",
+    "text": "Mismatched clay pots with tealights on every table.",
+    "sw": [
+     "#C0603B",
+     "#F2D0A9",
+     "#3E2B20"
+    ]
+   }
+  ],
+  "bollywood": [
+   {
+    "title": "Filmy poster wall",
+    "text": "Hand-painted movie posters starring the hosts. Instant photo spot.",
+    "sw": [
+     "#E63946",
+     "#FFB703",
+     "#1D3557"
+    ]
+   },
+   {
+    "title": "Marquee light letters",
+    "text": "Giant light-up initials at the dance floor entrance.",
+    "sw": [
+     "#FFD166",
+     "#EF476F",
+     "#2B2D42"
+    ]
+   },
+   {
+    "title": "Red carpet entry",
+    "text": "A short red carpet with paparazzi-style flash props.",
+    "sw": [
+     "#9D0208",
+     "#F48C06",
+     "#FAF3DD"
+    ]
+   }
+  ],
+  "y2k": [
+   {
+    "title": "Chrome & holo balloons",
+    "text": "Iridescent balloons, silver streamers and butterfly clips.",
+    "sw": [
+     "#C0C0C0",
+     "#FFB3EC",
+     "#9FF3FF"
+    ]
+   },
+   {
+    "title": "Flip-phone photo booth",
+    "text": "Oversized flip phone frame for selfies.",
+    "sw": [
+     "#FF6EC7",
+     "#7DF9FF",
+     "#FFF6A8"
+    ]
+   },
+   {
+    "title": "Lava lamp corners",
+    "text": "Lava lamps and inflatable chairs in every corner.",
+    "sw": [
+     "#FF5E78",
+     "#B388EB",
+     "#FFD6E0"
+    ]
+   }
+  ],
+  "minimal": [
+   {
+    "title": "White florals, one colour pop",
+    "text": "All-white flowers with one accent colour in the napkins.",
+    "sw": [
+     "#FFFFFF",
+     "#E8E2D9",
+     "#C2410C"
+    ]
+   },
+   {
+    "title": "Linen & candlelight",
+    "text": "Natural linen runners and tall taper candles.",
+    "sw": [
+     "#F5F0E8",
+     "#D6CFC4",
+     "#3A3530"
+    ]
+   },
+   {
+    "title": "Typographic signage",
+    "text": "Clean black-on-cream signs for menu, seating and hashtags.",
+    "sw": [
+     "#111111",
+     "#F7EFE6",
+     "#9C8D80"
+    ]
+   }
+  ],
+  "desi-glam": [
+   {
+    "title": "Marigold canopy",
+    "text": "Strings of genda phool overhead with brass urlis below.",
+    "sw": [
+     "#FF9F1C",
+     "#FFBF69",
+     "#8C1C13"
+    ]
+   },
+   {
+    "title": "Mirror-work lounge",
+    "text": "Embroidered bolsters, mirror-work drapes and low diwans.",
+    "sw": [
+     "#B5179E",
+     "#F72585",
+     "#FFD60A"
+    ]
+   },
+   {
+    "title": "Brass & rose petals",
+    "text": "Brass lamps and petal rangoli at every entrance.",
+    "sw": [
+     "#B08D57",
+     "#E5383B",
+     "#FFF3E0"
+    ]
+   }
+  ],
+  "beach": [
+   {
+    "title": "Driftwood aisle",
+    "text": "Driftwood markers, shells and white chiffon in the breeze.",
+    "sw": [
+     "#F4E1C1",
+     "#7FB7BE",
+     "#2A6F97"
+    ]
+   },
+   {
+    "title": "Sunset tiki bar",
+    "text": "Coconut drinks, tiki torches and a golden-hour playlist.",
+    "sw": [
+     "#FF9E00",
+     "#FF5400",
+     "#00A6A6"
+    ]
+   },
+   {
+    "title": "Lantern walkway",
+    "text": "Paper lanterns in the sand leading to the stage.",
+    "sw": [
+     "#FFE8A3",
+     "#F28482",
+     "#84A59D"
+    ]
+   }
+  ]
+ },
+ "games": {
+  "icebreakers": [
+   {
+    "id": "g1",
+    "name": "Two truths & a shaadi lie",
+    "text": "Guess the made-up story about the couple.",
+    "mins": 15
+   },
+   {
+    "id": "g2",
+    "name": "Find the guest",
+    "text": "Bingo cards: \"has been to Goa 5 times\", \"can do the naagin dance\".",
+    "mins": 20
+   },
+   {
+    "id": "g3",
+    "name": "Emoji movie charades",
+    "text": "Act out Bollywood titles using only emojis on a phone.",
+    "mins": 20
+   }
+  ],
+  "dance": [
+   {
+    "id": "g4",
+    "name": "Dance-off by family side",
+    "text": "Bride's side vs groom's side, three songs each.",
+    "mins": 25
+   },
+   {
+    "id": "g5",
+    "name": "Freeze dance",
+    "text": "Music stops, everyone freezes. Last one moving is out.",
+    "mins": 10
+   },
+   {
+    "id": "g6",
+    "name": "Hook-step relay",
+    "text": "Each team learns one viral hook step and passes it on.",
+    "mins": 15
+   }
+  ],
+  "drinking-free": [
+   {
+    "id": "g7",
+    "name": "Mocktail mixology",
+    "text": "Teams invent a mocktail and name it after the hosts.",
+    "mins": 30
+   },
+   {
+    "id": "g8",
+    "name": "Antakshari",
+    "text": "The classic. Split into teams, sing from the last letter.",
+    "mins": 30
+   },
+   {
+    "id": "g9",
+    "name": "Who said it?",
+    "text": "Read out famous quotes from the hosts. Guess who.",
+    "mins": 15
+   }
+  ],
+  "board": [
+   {
+    "id": "g10",
+    "name": "Tambola",
+    "text": "Housie with a prize table. Works for every age.",
+    "mins": 40
+   },
+   {
+    "id": "g11",
+    "name": "Codenames: party edition",
+    "text": "Team word-guessing with inside jokes as clues.",
+    "mins": 30
+   },
+   {
+    "id": "g12",
+    "name": "Teen patti (chips only)",
+    "text": "Card table with chocolate coins as chips.",
+    "mins": 45
+   }
+  ],
+  "outdoor": [
+   {
+    "id": "g13",
+    "name": "Lawn games corner",
+    "text": "Giant Jenga, ring toss, gilli-danda.",
+    "mins": 60
+   },
+   {
+    "id": "g14",
+    "name": "Treasure hunt",
+    "text": "Clues hidden around the venue, finale at the cake.",
+    "mins": 30
+   },
+   {
+    "id": "g15",
+    "name": "Sack race",
+    "text": "Uncles vs cousins. Someone always falls.",
+    "mins": 15
+   }
+  ],
+  "kids": [
+   {
+    "id": "g16",
+    "name": "Musical chairs",
+    "text": "Bollywood soundtrack, small prizes.",
+    "mins": 15
+   },
+   {
+    "id": "g17",
+    "name": "Face-painting station",
+    "text": "One artist, a queue of tiny tigers.",
+    "mins": 60
+   },
+   {
+    "id": "g18",
+    "name": "Balloon pop hunt",
+    "text": "Notes inside balloons with small gifts.",
+    "mins": 20
+   }
+  ]
+ },
+ "game_cats": [
+  {
+   "id": "icebreakers",
+   "label": "Icebreakers",
+   "emoji": "🧊"
+  },
+  {
+   "id": "dance",
+   "label": "Dance",
+   "emoji": "🪩"
+  },
+  {
+   "id": "drinking-free",
+   "label": "Drinking-free",
+   "emoji": "🧃"
+  },
+  {
+   "id": "board",
+   "label": "Board",
+   "emoji": "🎲"
+  },
+  {
+   "id": "outdoor",
+   "label": "Outdoor",
+   "emoji": "🌳"
+  },
+  {
+   "id": "kids",
+   "label": "Kids",
+   "emoji": "🧸"
+  }
+ ],
+ "menu_starter": {
+  "snacks": [
+   {
+    "name": "Paneer tikka",
+    "tags": [
+     "veg"
+    ]
+   },
+   {
+    "name": "Masala peanuts",
+    "tags": [
+     "veg",
+     "vegan",
+     "nuts"
+    ]
+   },
+   {
+    "name": "Dahi puri",
+    "tags": [
+     "veg",
+     "jain"
+    ]
+   }
+  ],
+  "mains": [
+   {
+    "name": "Dal makhani",
+    "tags": [
+     "veg"
+    ]
+   },
+   {
+    "name": "Chicken biryani",
+    "tags": []
+   },
+   {
+    "name": "Jeera rice",
+    "tags": [
+     "veg",
+     "vegan",
+     "jain"
+    ]
+   }
+  ],
+  "desserts": [
+   {
+    "name": "Gulab jamun",
+    "tags": [
+     "veg"
+    ]
+   },
+   {
+    "name": "Kaju katli",
+    "tags": [
+     "veg",
+     "nuts",
+     "jain"
+    ]
+   }
+  ],
+  "mocktails": [
+   {
+    "name": "Kokum fizz",
+    "tags": [
+     "na",
+     "vegan"
+    ]
+   },
+   {
+    "name": "Nimbu soda",
+    "tags": [
+     "na",
+     "vegan"
+    ]
+   }
+  ],
+  "bar": [
+   {
+    "name": "Sangria",
+    "tags": [
+     "alc"
+    ]
+   },
+   {
+    "name": "Craft beer",
+    "tags": [
+     "alc"
+    ]
+   }
+  ],
+  "hot": [
+   {
+    "name": "Masala chai",
+    "tags": [
+     "na"
+    ]
+   },
+   {
+    "name": "Filter coffee",
+    "tags": [
+     "na"
+    ]
+   }
+  ]
+ },
+ "schedule_starter": {
+  "wedding": [
+   [
+    0,
+    "Guests arrive · welcome drinks"
+   ],
+   [
+    45,
+    "Baraat & varmala"
+   ],
+   [
+    120,
+    "Pheras"
+   ],
+   [
+    180,
+    "Dinner opens"
+   ],
+   [
+    240,
+    "Sangeet performances"
+   ],
+   [
+    300,
+    "Dance floor opens"
+   ],
+   [
+    390,
+    "Vidaai"
+   ]
+  ],
+  "birthday": [
+   [
+    0,
+    "Guests arrive · welcome drinks"
+   ],
+   [
+    40,
+    "Icebreaker game"
+   ],
+   [
+    90,
+    "Dinner"
+   ],
+   [
+    150,
+    "Cake cutting & toast"
+   ],
+   [
+    180,
+    "Dance floor opens"
+   ],
+   [
+    270,
+    "Wrap up"
+   ]
+  ],
+  "party": [
+   [
+    0,
+    "Guests arrive"
+   ],
+   [
+    30,
+    "Snacks & drinks"
+   ],
+   [
+    90,
+    "Games"
+   ],
+   [
+    150,
+    "Dinner"
+   ],
+   [
+    210,
+    "Music & dancing"
+   ],
+   [
+    270,
+    "Wrap up"
+   ]
+  ],
+  "other": [
+   [
+    0,
+    "Guests arrive"
+   ],
+   [
+    45,
+    "Main moment"
+   ],
+   [
+    120,
+    "Food"
+   ],
+   [
+    210,
+    "Wrap up"
+   ]
+  ]
+ },
+ "gift_starter": {
+  "returns": [
+   {
+    "name": "Mini mithai box",
+    "qty": 60,
+    "cost": 120
+   },
+   {
+    "name": "Personalised diya",
+    "qty": 60,
+    "cost": 80
+   }
+  ],
+  "received": [
+   {
+    "from": "Kabir's parents",
+    "item": "Silver dinner set",
+    "thanked": true
+   },
+   {
+    "from": "College gang",
+    "item": "Weekend trip voucher",
+    "thanked": false
+   }
+  ]
+ },
+ "tracks": [
+  {
+   "id": "m1",
+   "title": "Golden Hour Dhol",
+   "artist": "Mock Beats",
+   "bpm": 112
+  },
+  {
+   "id": "m2",
+   "title": "Sangeet Bounce",
+   "artist": "Studio Mehfil",
+   "bpm": 124
+  },
+  {
+   "id": "m3",
+   "title": "Lo-fi Diyas",
+   "artist": "Night Chai",
+   "bpm": 84
+  },
+  {
+   "id": "m4",
+   "title": "Y2K Sparkle Pop",
+   "artist": "Gloss Club",
+   "bpm": 128
+  }
+ ],
+ "hashtags": {
+  "wedding": [
+   "#ShaadiSeason",
+   "#BandBaajaBaraat",
+   "#DesiWedding",
+   "#AfterPartyReel",
+   "#WeddingDiaries"
+  ],
+  "birthday": [
+   "#BirthdayDump",
+   "#PhotoDump",
+   "#AfterPartyReel"
+  ],
+  "party": [
+   "#FestiveDump",
+   "#PartyDump",
+   "#AfterPartyReel"
+  ],
+  "other": [
+   "#AfterPartyReel",
+   "#PhotoDump",
+   "#GoodTimes"
+  ]
+ },
+ "venues": [
+  {
+   "name": "The Leela Palace",
+   "area": "Udaipur"
+  },
+  {
+   "name": "Taj Lands End",
+   "area": "Bandra, Mumbai"
+  },
+  {
+   "name": "Olive Bar & Kitchen",
+   "area": "Mehrauli, Delhi"
+  },
+  {
+   "name": "Soho House",
+   "area": "Juhu, Mumbai"
+  },
+  {
+   "name": "ITC Gardenia",
+   "area": "Bengaluru"
+  },
+  {
+   "name": "Thalassa",
+   "area": "Vagator, Goa"
+  },
+  {
+   "name": "The Bombay Canteen",
+   "area": "Lower Parel, Mumbai"
+  },
+  {
+   "name": "Farmhouse 27",
+   "area": "Chhatarpur, Delhi"
+  },
+  {
+   "name": "Rooftop at Hauz Khas Social",
+   "area": "Delhi"
+  },
+  {
+   "name": "Taj Falaknuma",
+   "area": "Hyderabad"
+  }
+ ],
+ "plans": [
+  {
+   "id": "party",
+   "name": "Party Pass",
+   "price": 299,
+   "per": "per event",
+   "emoji": "🎈",
+   "features": [
+    "Up to 150 guests",
+    "Original-quality downloads",
+    "No watermark on reels",
+    "Album kept for 1 year"
+   ]
+  },
+  {
+   "id": "wedding",
+   "name": "Wedding Pass",
+   "price": 1499,
+   "per": "per event",
+   "emoji": "💍",
+   "popular": true,
+   "features": [
+    "Unlimited guests & uploads",
+    "Originals + full-length reel",
+    "No watermark",
+    "Printed photobook (₹999 off)",
+    "Album kept forever"
+   ]
+  },
+  {
+   "id": "planner",
+   "name": "Planner Pro",
+   "price": 2999,
+   "per": "per month",
+   "emoji": "🗂️",
+   "features": [
+    "Unlimited client events",
+    "Your branding on invites",
+    "Client dashboard",
+    "Everything in Wedding Pass"
+   ]
+  }
+ ],
+ "limits": {
+  "guests": 50,
+  "uploadsPerGuest": 30
+ },
+ "emoji": [
+  "💃",
+  "🕺",
+  "🎉",
+  "🥂",
+  "🪔",
+  "🌸",
+  "🎂",
+  "📸",
+  "🌙",
+  "✨",
+  "🍰",
+  "🎶",
+  "🌼",
+  "💍",
+  "🫶",
+  "🥳",
+  "🎈",
+  "🍹",
+  "🌺",
+  "🎊",
+  "😂",
+  "🤳",
+  "🍕",
+  "🌅"
+ ],
+ "checklist_starter": [
+  {
+   "phase": "before",
+   "title": "Book photographer & DJ",
+   "assignee": null,
+   "due_offset_hours": -336
+  },
+  {
+   "phase": "before",
+   "title": "Order marigold garlands",
+   "assignee": null,
+   "due_offset_hours": -168
+  },
+  {
+   "phase": "before",
+   "title": "Print QR code standees for tables",
+   "assignee": null,
+   "due_offset_hours": -72
+  },
+  {
+   "phase": "before",
+   "title": "Props: photo booth frames & signs",
+   "assignee": null,
+   "due_offset_hours": -48
+  },
+  {
+   "phase": "during",
+   "title": "Put QR standees on every table",
+   "assignee": null,
+   "due_offset_hours": -2
+  },
+  {
+   "phase": "during",
+   "title": "Remind guests to upload before reveal",
+   "assignee": null,
+   "due_offset_hours": 3
+  },
+  {
+   "phase": "after",
+   "title": "Return rented decor",
+   "assignee": null,
+   "due_offset_hours": 48
+  },
+  {
+   "phase": "after",
+   "title": "Share recap reel with family",
+   "assignee": null,
+   "due_offset_hours": 72
+  }
+ ],
+ "invite_templates": [
+  {
+   "id": "marigold",
+   "name": "Marigold",
+   "emoji": "🌼"
+  },
+  {
+   "id": "neon",
+   "name": "Neon night",
+   "emoji": "🪩"
+  },
+  {
+   "id": "minimal",
+   "name": "Minimal",
+   "emoji": "🤍"
+  },
+  {
+   "id": "filmy",
+   "name": "Filmy",
+   "emoji": "🎬"
+  },
+  {
+   "id": "sunset",
+   "name": "Sunset",
+   "emoji": "🌅"
+  },
+  {
+   "id": "royal",
+   "name": "Royal",
+   "emoji": "👑"
+  }
+ ],
+ "layouts": [
+  {
+   "id": "grid",
+   "name": "Grid"
+  },
+  {
+   "id": "polaroid",
+   "name": "Polaroid"
+  },
+  {
+   "id": "story",
+   "name": "Story"
+  },
+  {
+   "id": "film",
+   "name": "Film strip"
+  }
+ ],
+ "report_reasons": [
+  "Inappropriate",
+  "Not from this event",
+  "I'm in it and want it removed",
+  "Spam",
+  "Something else"
+ ]
+}
