@@ -91,7 +91,7 @@ Open `https://api.yourdomain.in/api/catalog` in a browser. You should see JSON w
 | Schedule | Command | Why |
 |---|---|---|
 | Every minute `* * * * *` | `cd /home/USER/afterparty-api && php artisan schedule:run >> /dev/null 2>&1` | Reveal notifications, daily RSVP and to-do reminders, token cleanup |
-| Daily `30 2 * * *` | `/bin/bash /home/USER/afterparty-api/scripts/backup.sh >> /home/USER/backups/backup.log 2>&1` | Nightly database dump, plus a weekly archive of uploaded photos on Sundays |
+| Daily `30 2 * * *` | `/bin/bash /home/USER/afterparty-api/scripts/backup.sh >> /home/USER/afterparty-api/storage/logs/backup.log 2>&1` | Nightly database dump, plus a weekly archive of uploaded photos on Sundays |
 
 ## 6. Backups
 

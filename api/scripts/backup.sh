@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Nightly MySQL backup for shared hosting. Add in cPanel → Cron Jobs (once a day):
-#   30 2 * * * /bin/bash /home/USER/afterparty-api/scripts/backup.sh >> /home/USER/backups/backup.log 2>&1
+#   30 2 * * * /bin/bash /home/USER/afterparty-api/scripts/backup.sh >> /home/USER/afterparty-api/storage/logs/backup.log 2>&1
 # Reads DB settings from the app's .env, writes a gzipped dump to ~/backups (outside public_html),
 # keeps 14 days. Download the newest file to your own machine once a week.
 set -euo pipefail

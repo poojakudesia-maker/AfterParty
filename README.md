@@ -37,7 +37,8 @@ Tests: `cd api && php artisan test` (11 feature tests covering auth lockout, gue
 
 ## Going live
 
-- Backend on cPanel: [docs/DEPLOY-CPANEL.md](docs/DEPLOY-CPANEL.md)
+- Quickest route, no Git or SSH needed: [docs/LAUNCH-WITH-ZIP.md](docs/LAUNCH-WITH-ZIP.md)
+- Backend on cPanel with Git and SSH: [docs/DEPLOY-CPANEL.md](docs/DEPLOY-CPANEL.md)
 - App builds for the stores and push notifications: [docs/APP-RELEASE.md](docs/APP-RELEASE.md)
 
 ## What's real and what isn't yet
