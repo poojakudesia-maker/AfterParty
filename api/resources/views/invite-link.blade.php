@@ -12,8 +12,9 @@
   <h1>{{ $e->name }}</h1>
   <p>{{ $e->starts_at->timezone('Asia/Kolkata')->format('D, j M · g:i A') }}@if($e->venue_name) · {{ $e->venue_name }}@endif</p>
   <a href="{{ $deep }}">Open in AfterParty</a>
-  <p style="font-size:13px;margin-top:20px">Don't have the app yet? Install AfterParty, then open this link again.</p>
-  <script>setTimeout(function(){ location.href = @json($deep); }, 300);</script>
+  @if($web)<a href="{{ $web }}" style="background:transparent;border:2px solid #FF6B3D;color:#FF6B3D">Continue in your browser</a>@endif
+  <p style="font-size:13px;margin-top:20px">Don't have the app? @if($web)Use it in your browser, or install @else Install @endif AfterParty and open this link again.</p>
+  <script>if (/Android|iPhone|iPad/i.test(navigator.userAgent)) setTimeout(function(){ location.href = @json($deep); }, 300);</script>
 @else
   <div style="font-size:52px">🔍</div><h1>We couldn't find this event</h1><p>The link may be wrong. Ask the host to send it again.</p>
 @endif

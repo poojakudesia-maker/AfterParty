@@ -40,6 +40,8 @@ return [
 
     // Deep-link scheme of the app (app.json "scheme").
     'app_scheme' => env('APP_SCHEME', 'afterparty'),
+    // Where the browser version of the app lives (e.g. https://yourdomain.in). Used for payment returns and invite links.
+    'web_app_url' => env('WEB_APP_URL'),
 
     // Link guests open. Points at a page that opens the app (or the store).
     'invite_base_url' => env('INVITE_BASE_URL', env('APP_URL').'/i'),

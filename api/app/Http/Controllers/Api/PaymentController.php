@@ -15,6 +15,7 @@ class PaymentController extends ApiController
         $d = $r->validate([
             'product' => ['required', 'in:party,wedding,planner'],
             'event_id' => ['required_unless:product,planner', 'nullable', 'integer', 'exists:events,id'],
+            'web' => ['nullable', 'boolean'],
         ]);
         $me = $r->user();
         if ($d['product'] !== 'planner') {
@@ -30,7 +31,7 @@ class PaymentController extends ApiController
             return response()->json(['message' => 'Payments are down right now. Try again in a minute.'], 503);
         }
         Payment::create(['user_id' => $me->id, 'event_id' => $d['event_id'] ?? null, 'product' => $d['product'], 'amount_paise' => $amount, 'provider' => $pay->provider(), 'order_id' => $o['order_id']]);
-        return ['checkout_url' => \Illuminate\Support\Facades\URL::temporarySignedRoute('pay.checkout', now()->addMinutes(30), ['order' => $o['order_id']]), 'order_id' => $o['order_id'], 'key_id' => $o['key_id'], 'amount_paise' => $amount, 'currency' => 'INR', 'provider' => $pay->provider(), 'name' => 'AfterParty', 'prefill' => ['email' => $me->email, 'name' => $me->name]];
+        return ['checkout_url' => \Illuminate\Support\Facades\URL::temporarySignedRoute('pay.checkout', now()->addMinutes(30), ['order' => $o['order_id']] + ($r->boolean('web') ? ['web' => 1] : [])), 'order_id' => $o['order_id'], 'key_id' => $o['key_id'], 'amount_paise' => $amount, 'currency' => 'INR', 'provider' => $pay->provider(), 'name' => 'AfterParty', 'prefill' => ['email' => $me->email, 'name' => $me->name]];
     }
 
     /**

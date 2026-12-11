@@ -2,8 +2,17 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 
-/** Set EXPO_PUBLIC_API_URL in app/.env, e.g. https://api.yourdomain.in/api */
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL || (Constants.expoConfig?.extra as { apiUrl?: string } | undefined)?.apiUrl || 'http://localhost:8000/api').replace(/\/$/, '');
+/**
+ * Set EXPO_PUBLIC_API_URL in app/.env, e.g. https://api.yourdomain.in/api.
+ * The browser build served from yourdomain.in finds api.yourdomain.in on its own, so one web build works on any domain.
+ */
+function webGuess(): string | null {
+  if (Platform.OS !== 'web' || typeof location === 'undefined') return null;
+  const host = location.hostname.replace(/^www\./, '');
+  if (host === 'localhost' || /^[\d.]+$/.test(host)) return null;
+  return `${location.protocol}//api.${host}/api`;
+}
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || webGuess() || (Constants.expoConfig?.extra as { apiUrl?: string } | undefined)?.apiUrl || 'http://localhost:8000/api').replace(/\/$/, '');
 
 const TOKEN_KEY = 'afterparty.token';
 

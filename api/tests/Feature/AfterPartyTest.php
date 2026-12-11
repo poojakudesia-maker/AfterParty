@@ -234,4 +234,17 @@ class AfterPartyTest extends TestCase
             ->assertRedirect('afterparty://pay?status=paid&order=order_DEF');
         $this->assertSame('party', $e->fresh()->plan);
     }
+
+    public function test_browser_payments_and_invites_return_to_the_web_app(): void
+    {
+        config(['afterparty.razorpay.key_id' => 'rzp_test_x', 'afterparty.razorpay.key_secret' => 'sekret', 'afterparty.web_app_url' => 'https://party.example']);
+        \Illuminate\Support\Facades\Http::fake(['api.razorpay.com/*' => ['id' => 'order_WEB']]);
+        $e = $this->makeEvent(User::factory()->create());
+        $res = $this->postJson('/api/payments/order', ['product' => 'party', 'event_id' => $e->id, 'web' => true])->assertOk()->json();
+        $this->get($res['checkout_url'])->assertOk()->assertSee('web=1', false);
+        $sig = hash_hmac('sha256', 'order_WEB|pay_9', 'sekret');
+        $this->post('/pay/callback?web=1', ['razorpay_order_id' => 'order_WEB', 'razorpay_payment_id' => 'pay_9', 'razorpay_signature' => $sig])
+            ->assertRedirect('https://party.example/pay-done?status=paid&order=order_WEB');
+        $this->get('/i/'.$e->invite_token)->assertOk()->assertSee('https://party.example/join/'.$e->invite_token, false);
+    }
 }

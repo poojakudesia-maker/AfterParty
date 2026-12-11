@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { api, ApiError } from '@/lib/api';
 import { useApp } from '@/lib/app-state';
@@ -38,10 +38,10 @@ export function PaywallSheet() {
   async function startOrder() {
     setStep('paying');
     try {
-      const o = await api<Order>('/payments/order', { body: { product: chosen.id, event_id: chosen.id === 'planner' ? undefined : paywall!.eventId } });
+      const o = await api<Order>('/payments/order', { body: { product: chosen.id, event_id: chosen.id === 'planner' ? undefined : paywall!.eventId, web: Platform.OS === 'web' || undefined } });
       setOrder(o);
       if (o.provider === 'razorpay') {
-        const r = await WebBrowser.openAuthSessionAsync(o.checkout_url, 'afterparty://pay');
+        const r = await WebBrowser.openAuthSessionAsync(o.checkout_url, Platform.OS === 'web' ? location.origin + '/pay-done' : 'afterparty://pay');
         const status = r.type === 'success' ? new URL(r.url).searchParams.get('status') : 'cancelled';
         if (status === 'paid') await success();
         else if (status === 'failed') { setMsg('Payment didn\'t go through. You weren\'t charged.'); setStep('failed'); }

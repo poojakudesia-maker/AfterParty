@@ -1,3 +1,4 @@
+import * as WebBrowser from 'expo-web-browser';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
@@ -14,7 +15,10 @@ import { PaywallSheet } from '@/components/paywall';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 /** Screens anyone can open without an account. */
-const PUBLIC = new Set(['welcome', 'login', 'forgot', 'join', 'index']);
+const PUBLIC = new Set(['welcome', 'login', 'forgot', 'join', 'index', 'pay-done']);
+
+// In the browser, Razorpay's popup lands on /pay-done; this hands the result back to the page that opened it.
+WebBrowser.maybeCompleteAuthSession();
 
 function Gate() {
   const { ready, me, c, dark } = useApp();
