@@ -240,7 +240,9 @@ export function Toasts() {
 export function OfflineBar() {
   const { offline, c } = useApp(); const ins = useSafeAreaInsets();
   if (!offline) return null;
-  return <View accessibilityRole="alert" style={{ position: 'absolute', top: ins.top, left: 0, right: 0, backgroundColor: c.sun, padding: 6, alignItems: 'center' }}>
-    <Text style={{ color: c.sunInk, fontWeight: '700', fontSize: 13 }}>📡 You're offline. Uploads will wait for you.</Text>
+  // A browser that says it's online but can't reach us means the server is the problem, not the user's connection.
+  const serverDown = Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.onLine;
+  return <View accessibilityRole="alert" style={{ paddingTop: ins.top + 6, paddingBottom: 6, paddingHorizontal: 12, backgroundColor: c.sun, alignItems: 'center' }}>
+    <Text style={{ color: c.sunInk, fontWeight: '700', fontSize: 13, textAlign: 'center' }}>{serverDown ? '⚠️ Can\'t reach AfterParty right now. Retrying…' : '📡 You\'re offline. Uploads will wait for you.'}</Text>
   </View>;
 }

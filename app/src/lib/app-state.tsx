@@ -72,6 +72,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return off;
   }, []);
 
+  useEffect(() => {
+    if (!offline) return;
+    const t = setInterval(() => { api('/health').catch(() => {}); }, 10000);
+    return () => clearInterval(t);
+  }, [offline]);
   // Catalog may fail on first launch offline; retry when we come back.
   useEffect(() => { if (!offline && !catalog && ready) api<Catalog>('/catalog').then(setCatalog).catch(() => {}); }, [offline, catalog, ready]);
 

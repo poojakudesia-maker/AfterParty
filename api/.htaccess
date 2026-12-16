@@ -1,0 +1,2 @@
+# Nothing in this folder should be served directly. Only public/ (or the subdomain bridge) is.
+Require all denied
