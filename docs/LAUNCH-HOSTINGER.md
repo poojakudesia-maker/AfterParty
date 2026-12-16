@@ -7,7 +7,7 @@ You need three zips:
 | Zip | Extract it in | Becomes |
 |---|---|---|
 | `afterparty-api.zip` | `domains/yourdomain.in/` (next to `public_html`) | the backend, kept private |
-| `api-subdomain-files.zip` | `domains/yourdomain.in/public_html/api/` | `https://api.yourdomain.in` |
+| `api-subdomain-files.zip` | the `api` subdomain's own folder (see step 4) | `https://api.yourdomain.in` |
 | `afterparty-web.zip` | `domains/yourdomain.in/public_html/` | `https://yourdomain.in`, the app |
 
 When it's done, File Manager looks like this:
@@ -17,11 +17,13 @@ domains/yourdomain.in/
 ├── afterparty-api/          ← backend + your .env (not reachable from the web)
 └── public_html/
     ├── index.html, .htaccess, _expo/, assets/, favicon.ico   ← the app
-    └── api/
-        ├── index.php        ← bridge to ../../afterparty-api
-        ├── .htaccess
-        └── robots.txt
+domains/api.yourdomain.in/public_html/   ← the subdomain's folder (newer accounts)
+    ├── index.php            ← bridge: finds afterparty-api on its own
+    ├── .htaccess
+    └── robots.txt
 ```
+
+On older accounts the subdomain's folder is `public_html/api` instead. The bridge works from either place.
 
 Your Hostinger username looks like `u123456789`. It's shown in **hPanel → Advanced → SSH Access**, and in File Manager's path. It's written as `uXXXXXXXXX` below.
 
@@ -51,9 +53,10 @@ The subdomain uses the same PHP settings as the main domain.
 
 ## 4. The `api` subdomain
 
-1. **hPanel → Domains → Subdomains**: create `api`. Keep the folder Hostinger suggests (`public_html/api`).
-2. In File Manager, open `public_html/api`. **Delete everything in it**, including `default.php`. That file is the "Coming soon" page.
-3. Upload `api-subdomain-files.zip` here → **Extract** → delete the zip. You should see `index.php`, `.htaccess` and `robots.txt`.
+1. **hPanel → Domains → Subdomains**: create `api`.
+2. Find the subdomain's own folder. On newer Hostinger accounts it's separate from the main site: in File Manager, use the **domain dropdown** at the top (next to `yourdomain.in ˅`), pick `api.yourdomain.in`, and open its `public_html`. On older accounts it's `public_html/api` inside the main site. The right one is the folder whose `default.php` shows the "Coming soon" page.
+3. **Delete everything in it**, including `default.php`.
+4. Upload `api-subdomain-files.zip` here → **Extract** → delete the zip. You should see `index.php`, `.htaccess` and `robots.txt`.
 
 ## 5. The app
 
