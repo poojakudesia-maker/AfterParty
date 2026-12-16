@@ -1,4 +1,5 @@
-import { Text, useWindowDimensions, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { useFrame } from '@/lib/frame';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { api } from '@/lib/api';
@@ -11,13 +12,13 @@ import type { TabProps } from './types';
 
 export function RecapTab({ e, reload }: TabProps) {
   const router = useRouter(); const { c, openPaywall } = useApp();
-  const { width } = useWindowDimensions();
+  const { width } = useFrame();
   const recap = useLoad(() => api<Recap>(`/events/${e.id}/recap`), [e.id]);
   const reels = useLoad(() => api<{ data: Reel[] }>(`/events/${e.id}/reels`).then(r => r.data), [e.id]);
   if (!recap.data) return recap.error ? <ErrorState error={recap.error} onRetry={recap.reload} /> : <Loading />;
   const r = recap.data;
   if (r.locked) return <Screen><Empty emoji="🔒" title="Recap opens after the reveal" text={r.reveal_at ? 'The album unlocks ' + fmtDateTime(r.reveal_at) + '. Reels and stats open then too.' : ''} /></Screen>;
-  const size = Math.floor((Math.min(width, 520) - 32 - 6) / 3);
+  const size = Math.floor((width - 32 - 6) / 3);
   const stat = (n: number, l: string, em: string) => <View style={{ flex: 1, alignItems: 'center', padding: 10, borderRadius: 16, backgroundColor: c.surface2 }}><Text style={{ fontSize: 20 }}>{em}</Text><T style={{ fontSize: 22, fontWeight: '900' }}>{n}</T><XS muted>{l}</XS></View>;
   return (
     <Screen footer={<Button title="🎬 Make a reel" onPress={() => router.push({ pathname: '/event/[id]/reel', params: { id: String(e.id) } })} />}>

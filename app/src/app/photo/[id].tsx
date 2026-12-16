@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, PanResponder, Pressable, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, PanResponder, Pressable, Text, View } from 'react-native';
+import { useFrame } from '@/lib/frame';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,7 +17,7 @@ const REACTIONS = ['😍', '🔥', '😂', '🥹', '💃'];
 /** Full-screen viewer: swipe or arrows to browse, double-tap to favourite, long-press (or •••) for actions. */
 export default function PhotoViewer() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const router = useRouter(); const ins = useSafeAreaInsets(); const { width, height } = useWindowDimensions();
+  const router = useRouter(); const ins = useSafeAreaInsets(); const { width, height } = useFrame();
   const { catalog, toast, handleError } = useApp();
   const ph = useLoad(() => api<Photo>('/photos/' + id), [id], { refocus: false });
   const [p, setP] = useState<Photo | null>(null);

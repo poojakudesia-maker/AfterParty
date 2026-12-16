@@ -1,3 +1,4 @@
+import { PHONE_WIDTH } from '@/lib/frame';
 import React, { useEffect, useRef } from 'react';
 import {
   ActivityIndicator, Animated, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleProp, StyleSheet,
@@ -200,11 +201,12 @@ export function Sheet({ visible, onClose, title, children }: { visible: boolean;
   const c = useColors(); const ins = useSafeAreaInsets();
   return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
     <Pressable accessibilityLabel="Close" style={{ flex: 1, backgroundColor: c.overlay }} onPress={onClose} />
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <View accessibilityViewIsModal style={{ backgroundColor: c.bg, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: 16, paddingBottom: 16 + ins.bottom, maxHeight: '88%', gap: 12 }}>
+    {/* The height cap sits on this wrapper (a % of the screen). On the sheet itself it was a % of its own content, which cut off the bottom. */}
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ width: '100%', maxWidth: Platform.OS === 'web' ? PHONE_WIDTH : undefined, alignSelf: 'center', maxHeight: '88%' }}>
+      <View accessibilityViewIsModal style={{ backgroundColor: c.bg, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: 16, paddingBottom: 16 + ins.bottom, flexShrink: 1, gap: 12 }}>
         <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: c.line }} />
         <Between><H2 style={{ flex: 1 }}>{title}</H2><IconButton label="Close" icon="✕" onPress={onClose} /></Between>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12, paddingBottom: 8 }}>{children}</ScrollView>
+        <ScrollView style={{ flexShrink: 1 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12, paddingBottom: 8 }}>{children}</ScrollView>
       </View>
     </KeyboardAvoidingView>
   </Modal>;

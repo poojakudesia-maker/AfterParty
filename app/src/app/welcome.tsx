@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { FlatList, Text, useWindowDimensions, View } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
+import { useFrame } from '@/lib/frame';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/lib/app-state';
@@ -13,8 +14,8 @@ const CARDS = [
 
 export default function Welcome() {
   const c = useColors(); const router = useRouter(); const ins = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
-  const w = Math.min(width, 520);
+  const { width } = useFrame();
+  const w = width;
   const [i, setI] = useState(0);
   const list = useRef<FlatList>(null);
   const last = i === CARDS.length - 1;

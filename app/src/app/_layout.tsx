@@ -1,6 +1,7 @@
+import { isWideWeb, PHONE_WIDTH } from '@/lib/frame';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -47,14 +48,23 @@ function Gate() {
 
   if (!ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (
-    <View style={{ flex: 1, backgroundColor: c.bg }}>
+    <PhoneFrame>
       <StatusBar style={dark ? 'light' : 'dark'} />
       <OfflineBar />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: 'slide_from_right' }} />
       <Toasts />
       <PaywallSheet />
-    </View>
+    </PhoneFrame>
   );
+}
+
+/** On phones this is just a full-screen view. In a wide browser window it centres a phone-width column on a darker backdrop. */
+function PhoneFrame({ children }: { children: React.ReactNode }) {
+  const { c, dark } = useApp(); const { width } = useWindowDimensions();
+  if (!isWideWeb(width)) return <View style={{ flex: 1, backgroundColor: c.bg }}>{children}</View>;
+  return <View style={{ flex: 1, backgroundColor: dark ? '#070504' : '#E9DED6', alignItems: 'center' }}>
+    <View style={{ flex: 1, width: PHONE_WIDTH, backgroundColor: c.bg, overflow: 'hidden', borderLeftWidth: 1, borderRightWidth: 1, borderColor: c.line, boxShadow: '0 0 40px rgba(0,0,0,0.18)' }}>{children}</View>
+  </View>;
 }
 
 export default function RootLayout() {

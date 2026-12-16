@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Pressable, Text, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Animated, Pressable, Text, View } from 'react-native';
+import { useFrame } from '@/lib/frame';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { api } from '@/lib/api';
@@ -14,7 +15,7 @@ const FILTERS = [['all', 'All'], ['mine', 'Mine'], ['favourites', 'Favourites']]
 
 export function AlbumTab({ e, reload: reloadEvent }: TabProps) {
   const router = useRouter(); const { c, toast, handleError } = useApp();
-  const { width } = useWindowDimensions();
+  const { width } = useFrame();
   const [filter, setFilter] = useState<'all' | 'mine' | 'favourites'>('all');
   const album = useLoad(() => api<Album>(`/events/${e.id}/photos`, { query: { filter } }), [filter]);
   const host = e.role === 'host';
@@ -41,7 +42,7 @@ export function AlbumTab({ e, reload: reloadEvent }: TabProps) {
     } catch (x) { handleError(x); }
   }
 
-  const cols = 3; const gap = 3; const size = Math.floor((Math.min(width, 520) - 32 - gap * (cols - 1)) / cols);
+  const cols = 3; const gap = 3; const size = Math.floor((width - 32 - gap * (cols - 1)) / cols);
   const photos = album.data?.data ?? [];
   return (
     <Screen footer={<Row>
