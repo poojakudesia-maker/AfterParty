@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DateField, TimeField } from '../date-time-field';
 import { Pressable, Text, View } from 'react-native';
 import { api } from '@/lib/api';
 import { useApp } from '@/lib/app-state';
@@ -69,7 +70,7 @@ export function ScheduleTab({ e, setEvent }: TabProps) {
           }} />
         </Between>)}
         <Row style={{ marginTop: 8 }}>
-          <Field value={time} onChangeText={setTime} accessibilityLabel="Time" placeholder="21:30" style={{ width: 92 }} keyboardType="numbers-and-punctuation" />
+          <TimeField value={time} onChange={setTime} style={{ width: 128 }} />
           <Field value={title} onChangeText={v => { setTitle(v); setTitleErr(null); }} placeholder="e.g. Cake cutting" accessibilityLabel="What happens" style={{ flex: 1 }} onSubmitEditing={addItem} />
         </Row>
         {titleErr ? <Small style={{ color: '#FF7A7A' }}>⚠️ {titleErr}</Small> : null}
@@ -100,8 +101,8 @@ function PlaceTimeSheet({ visible, onClose, e, onSaved }: { visible: boolean; on
     } catch (x) { handleError(x); } finally { setBusy(false); }
   }
   return <Sheet visible={visible} onClose={onClose} title="Place & time">
-    <Field label="Date" value={date} onChangeText={setDate} placeholder="2026-12-31" error={err} />
-    <Row><Field label="Starts" value={start} onChangeText={setStart} style={{ flex: 1 }} /><Field label="Ends" value={end} onChangeText={setEnd} style={{ flex: 1 }} /></Row>
+    <DateField label="Date" value={date} onChange={setDate} error={err} />
+    <Row><TimeField label="Starts" value={start} onChange={setStart} style={{ flex: 1 }} /><TimeField label="Ends" value={end} onChange={setEnd} style={{ flex: 1 }} /></Row>
     <Field label="Venue" value={venue} onChangeText={setVenue} placeholder="Venue not decided yet" />
     <Field label="Area / address" value={area} onChangeText={setArea} />
     <Button title="Save" loading={busy} onPress={save} />
@@ -298,7 +299,7 @@ export function PrepTab({ e }: TabProps) {
       <Field label="What needs doing?" value={t.title} onChangeText={title => { setT({ ...t, title }); setErr(null); }} placeholder="e.g. Pick up the cake" error={err} autoFocus />
       <Seg label="When" value={t.phase} onChange={phase => setT({ ...t, phase })} options={[['before', 'Before'], ['during', 'During'], ['after', 'After']]} />
       <Field label="Assignee" value={t.assignee} onChangeText={assignee => setT({ ...t, assignee })} />
-      <Row><Field label="Due date" value={t.date} onChangeText={date => setT({ ...t, date })} style={{ flex: 1 }} /><Field label="Time" value={t.time} onChangeText={time => setT({ ...t, time })} style={{ width: 92 }} /></Row>
+      <Row><DateField label="Due date" value={t.date} onChange={date => setT({ ...t, date })} style={{ flex: 1.4 }} /><TimeField label="Time" value={t.time} onChange={time => setT({ ...t, time })} style={{ flex: 1 }} /></Row>
       <Button title="Add to-do" onPress={save} />
     </Sheet>
   </Screen>;

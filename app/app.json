@@ -67,7 +67,8 @@
         {
           "savePhotosPermission": "Save photos from the album to your phone."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": false,
