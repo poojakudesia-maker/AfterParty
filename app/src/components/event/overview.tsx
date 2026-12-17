@@ -56,7 +56,7 @@ export function Overview({ e, setEvent, go, reload }: TabProps) {
 
       {host ? <Card tone={e.invite.design ? undefined : 'sun'}>
         <Between><H3>Invite</H3>{e.invite.sent ? <Sticker tone="line" label={plural(e.invite.sent, 'share')} /> : null}</Between>
-        {e.invite.design ? <InviteArt design={e.invite.design} e={e} title={e.invite.title} message={e.invite.message} compact /> : <T muted>Pick an AI design or upload your own. Share opens once you've chosen one.</T>}
+        {e.invite.design ? <InviteArt design={e.invite.design} e={e} title={e.invite.title} message={e.invite.message} compact /> : <T muted>Pick one of 60 ready-made designs or upload your own. Share opens once you've chosen one.</T>}
         <Button title={e.invite.design ? 'Change design' : '🎨 Choose invite design'} kind={e.invite.design ? 'secondary' : 'primary'} small onPress={() => router.push({ pathname: '/event/[id]/design', params: { id } })} />
         {e.invite.design && e.invite.sharing_open ? <Button small title="💌 Share invite" onPress={() => router.push({ pathname: '/event/[id]/invite', params: { id } })} /> : null}
         {e.invite.design && !e.invite.sharing_open ? <Small faint>Invites close once the event starts. Guests can still join with the QR code.</Small> : null}

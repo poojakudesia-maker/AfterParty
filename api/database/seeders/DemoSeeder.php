@@ -23,7 +23,7 @@ class DemoSeeder extends Seeder
         [$ishita, $kabir, $aarav, $zoya, $meher] = $guests->all();
 
         $wedding = $this->event($riya, ['type' => 'wedding', 'name' => 'Riya & Kabir\'s Wedding', 'starts_at' => now()->addDays(12)->setTime(19, 0), 'venue_name' => 'The Leela Palace', 'venue_area' => 'Udaipur', 'theme' => 'desi-glam', 'cover' => ['h1' => 330, 'h2' => 20, 'emoji' => '💍'],
-            'invite_design' => ['source' => 'ai', 'tpl' => 'royal', 'name' => 'Royal', 'hue' => 0, 'emoji' => '💍']]);
+            'invite_design' => ['source' => 'template', 'tpl' => 'desi-glam-01', 'name' => 'Jharokha']]);
         foreach ([$ishita, $kabir, $aarav] as $g) $wedding->guests()->create(['user_id' => $g->id, 'contact' => $g->email, 'rsvp' => 'going', 'joined_at' => now()]);
         $wedding->guests()->create(['name' => 'Nani', 'contact' => '9876500001', 'rsvp' => 'maybe']);
         $wedding->guests()->create(['name' => 'Rohan', 'contact' => '9876500002']);

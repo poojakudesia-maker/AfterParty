@@ -1,3 +1,4 @@
+import { useInviteFonts } from '@/lib/fonts';
 import { isWideWeb, PHONE_WIDTH } from '@/lib/frame';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect } from 'react';
@@ -23,6 +24,7 @@ WebBrowser.maybeCompleteAuthSession();
 
 function Gate() {
   const { ready, me, c, dark } = useApp();
+  useInviteFonts();
   const segments = useSegments();
   const router = useRouter();
 

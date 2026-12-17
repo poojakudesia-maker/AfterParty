@@ -11,33 +11,28 @@ use Illuminate\Http\Request;
 class InviteController extends ApiController
 {
     /**
-     * Four invite designs. The POC builds them from templates, a hue and an emoji picked to match the vibe words.
-     * Swap this method for a call to an image model later; the app only needs {source:'ai', tpl, hue, emoji, name}.
+     * The design library for one vibe theme (10 per theme, 60 in all). The event's own theme is the default.
+     * Kept for older app versions; the current app reads the whole library from /catalog.
      */
     public function generate(Request $r, Event $event)
     {
         $this->hostOnly($r, $event);
-        $vibe = strtolower((string) ($r->validate(['vibe' => ['nullable', 'string', 'max:120']])['vibe'] ?? ''));
-        $tpls = collect(Catalog::get('invite_templates'));
-        $hints = ['gold' => 'royal', 'royal' => 'royal', 'neon' => 'neon', 'disco' => 'neon', 'club' => 'neon', 'minimal' => 'minimal', 'clean' => 'minimal', 'bollywood' => 'filmy', 'filmy' => 'filmy', 'beach' => 'sunset', 'sunset' => 'sunset', 'marigold' => 'marigold', 'haldi' => 'marigold', 'mehendi' => 'marigold'];
-        $first = collect($hints)->first(fn ($tpl, $word) => str_contains($vibe, $word));
-        $picked = $tpls->shuffle()->sortByDesc(fn ($t) => $t['id'] === $first)->take(4)->values();
-        $emoji = ['wedding' => ['💍', '🌸', '🪔', '💐'], 'birthday' => ['🎂', '🎈', '🥳', '✨'], 'party' => ['🎉', '🪩', '🥂', '🪔'], 'other' => ['✨', '🎊', '🌼', '🫶']][$event->type];
-        return ['data' => $picked->map(fn ($t, $i) => [
-            'source' => 'ai', 'tpl' => $t['id'], 'name' => $t['name'], 'hue' => random_int(0, 11) * 30, 'emoji' => $emoji[$i % 4],
-        ])];
+        $theme = $r->validate(['theme' => ['nullable', 'string', 'max:40']])['theme'] ?? $event->theme;
+        $all = collect(Catalog::get('invite_templates'));
+        $list = $all->where('theme', $theme)->values();
+        if ($list->isEmpty()) $list = $all->values();
+        return ['data' => $list->map(fn ($t) => ['source' => 'template', 'tpl' => $t['id'], 'name' => $t['name']])];
     }
 
     public function chooseDesign(Request $r, Event $event, ImageService $img)
     {
         $this->hostOnly($r, $event);
         $d = $r->validate([
-            'source' => ['required', 'in:ai'],
-            'tpl' => ['required', 'in:'.collect(Catalog::get('invite_templates'))->pluck('id')->join(',')],
-            'name' => ['required', 'string', 'max:40'],
-            'hue' => ['required', 'integer', 'between:0,360'],
-            'emoji' => ['required', 'string', 'max:16'],
+            'source' => ['required', 'in:template'],
+            'tpl' => ['required', \Illuminate\Validation\Rule::in(collect(Catalog::get('invite_templates'))->pluck('id'))],
         ]);
+        // The name comes from the library, not the client.
+        $d['name'] = collect(Catalog::get('invite_templates'))->firstWhere('id', $d['tpl'])['name'];
         $img->delete($event->invite_design['path'] ?? null);
         $event->invite_design = $d;
         $event->save();

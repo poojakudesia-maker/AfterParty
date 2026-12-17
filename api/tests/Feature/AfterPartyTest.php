@@ -82,9 +82,11 @@ class AfterPartyTest extends TestCase
         $e = $this->makeEvent($host);
         $this->getJson("/api/events/{$e->id}")->assertJsonPath('invite.design', null)->assertJsonPath('invite.sharing_open', false);
         $this->postJson("/api/events/{$e->id}/invite/shared")->assertStatus(409);
-        $designs = $this->postJson("/api/events/{$e->id}/invite/designs", ['vibe' => 'gold and royal'])->assertOk()->assertJsonCount(4, 'data')->json('data');
-        $this->assertSame('royal', $designs[0]['tpl']);
-        $this->putJson("/api/events/{$e->id}/invite/design", $designs[1])->assertOk()->assertJsonPath('invite.sharing_open', true);
+        $designs = $this->postJson("/api/events/{$e->id}/invite/designs", ['theme' => 'bollywood'])->assertOk()->assertJsonCount(10, 'data')->json('data');
+        $this->assertSame('bollywood-01', $designs[0]['tpl']);
+        $this->putJson("/api/events/{$e->id}/invite/design", ['source' => 'template', 'tpl' => 'not-a-design'])->assertStatus(422);
+        $this->putJson("/api/events/{$e->id}/invite/design", ['source' => 'template', 'tpl' => 'beach-04', 'name' => 'ignored'])->assertOk()
+            ->assertJsonPath('invite.sharing_open', true)->assertJsonPath('invite.design.name', 'Postcard');
         $this->postJson("/api/events/{$e->id}/invite/design/upload", ['file' => UploadedFile::fake()->create('invite.heic', 100, 'image/heic')])->assertStatus(422);
         $this->postJson("/api/events/{$e->id}/invite/design/upload", ['file' => UploadedFile::fake()->image('invite.jpg', 800, 1000)])->assertOk()->assertJsonPath('invite.design.source', 'upload');
         $this->postJson("/api/events/{$e->id}/invite/shared", ['count' => 3])->assertOk()->assertJsonPath('invite.sent', 3);

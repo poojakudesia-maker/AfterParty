@@ -12,6 +12,7 @@ export interface Me extends UserLite {
 export interface Venue { name: string; area: string | null }
 export interface Cover { h1?: number; h2?: number; emoji?: string; image_url?: string }
 export type Design =
+  | { source: 'template'; tpl: string; name: string }
   | { source: 'ai'; tpl: string; name: string; hue: number; emoji: string }
   | { source: 'upload'; image_url: string };
 
@@ -58,7 +59,7 @@ export interface Catalog {
   plans: { id: 'party' | 'wedding' | 'planner'; name: string; price: number; per: string; emoji: string; popular?: boolean; features: string[] }[];
   limits: { guests: number; uploadsPerGuest: number };
   emoji: string[];
-  invite_templates: { id: string; name: string; emoji: string }[];
+  invite_templates: InviteTemplate[];
   layouts: { id: string; name: string }[];
   report_reasons: string[];
 }
@@ -67,4 +68,13 @@ export interface Recap {
   locked: boolean; reveal_at: string | null;
   stats: { photos: number; videos: number; contributors: number; guests_going: number; favourites: number };
   top_photographers: { user: UserLite; count: number }[]; my_photos: number; highlights: Photo[]; paid: boolean;
+}
+
+/** One of the catalog's ready-made invite designs (10 per vibe theme). Drawn by components/invite-card.tsx. */
+export interface InviteTemplate {
+  id: string; theme: string; name: string;
+  layout: 'arch' | 'bignum' | 'frame' | 'confetti' | 'photo' | 'ticket' | 'sunburst' | 'wave' | 'polaroid' | 'marquee';
+  fonts: { display: string; script: string; body: string };
+  deco: string;
+  pal: { bg: string; bg2: string; ink: string; ink2: string; accent: string; accent2: string };
 }
