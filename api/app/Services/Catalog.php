@@ -22,9 +22,7 @@ class Catalog
 
     public static function game(string $id): ?array
     {
-        foreach (self::get('games', []) as $list) {
-            foreach ($list as $g) if ($g['id'] === $id) return $g;
-        }
+        foreach (self::get('games', []) as $g) if ($g['id'] === $id) return $g;
         return null;
     }
 }

@@ -37,3 +37,7 @@ export function fromInputs(date: string, time: string): Date | null {
 }
 
 export const typeEmoji: Record<string, string> = { wedding: '💍', birthday: '🎂', party: '🎉', other: '✨' };
+
+/** Money in the event's currency. INR keeps Indian digit grouping (₹1,00,000). */
+export const moneyIn = (n: number, cur?: { code: string; symbol: string } | null) =>
+  !cur || cur.code === 'INR' ? money(n) : cur.symbol + Math.round(n).toLocaleString('en-US');

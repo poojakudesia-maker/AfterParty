@@ -20,7 +20,7 @@ Route::get('/catalog', fn () => response()->json(Catalog::all())->header('Cache-
 
 // Signed, short-lived file links (photos, avatars, covers, uploaded invites).
 Route::get('/media/{kind}/{id}/{variant?}', MediaController::class)->name('media')->middleware('signed')
-    ->whereIn('kind', ['photo', 'avatar', 'cover', 'invite'])->whereNumber('id');
+    ->whereIn('kind', ['photo', 'avatar', 'cover', 'invite', 'decor'])->whereNumber('id');
 
 Route::prefix('auth')->middleware('throttle:auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
@@ -82,6 +82,13 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Host-only planning space
     Route::get('/events/{event}/plan', [PlanController::class, 'show']);
+    Route::patch('/events/{event}/plan/settings', [PlanController::class, 'settings']);
+    Route::post('/events/{event}/games', [PlanController::class, 'addGame']);
+    Route::patch('/events/{event}/games/{item}', [PlanController::class, 'updateGame']);
+    Route::delete('/events/{event}/games/{item}', [PlanController::class, 'deleteGame']);
+    Route::post('/events/{event}/decor/photos', [PlanController::class, 'addDecorPhoto']);
+    Route::delete('/events/{event}/decor/photos/{item}', [PlanController::class, 'deleteDecorPhoto']);
+    Route::put('/events/{event}/decor/final', [PlanController::class, 'finalDecor']);
     Route::post('/events/{event}/schedule', [PlanController::class, 'addSchedule']);
     Route::delete('/events/{event}/schedule/{item}', [PlanController::class, 'deleteSchedule']);
     Route::post('/events/{event}/menu', [PlanController::class, 'addMenu']);

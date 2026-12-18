@@ -25,6 +25,9 @@ class Event extends Model
             'archived' => 'boolean',
             'is_client' => 'boolean',
             'plan_seeded' => 'boolean',
+            'basics_seeded' => 'boolean',
+            'decor_final' => 'array',
+            'gift_budget' => 'integer',
         ];
     }
 
@@ -43,6 +46,19 @@ class Event extends Model
     public function tasks(): HasMany { return $this->hasMany(Task::class)->orderBy('due_at'); }
     public function gifts(): HasMany { return $this->hasMany(Gift::class); }
     public function reels(): HasMany { return $this->hasMany(Reel::class); }
+    public function customGames(): HasMany { return $this->hasMany(EventGame::class)->orderBy('id'); }
+    public function decorPhotos(): HasMany { return $this->hasMany(DecorPhoto::class)->orderByDesc('id'); }
+
+    /** Who the games and gifts are for: what the host picked, or a guess from the event type and any age in the name ("Aripra's 18 Bday"). */
+    public function audience(): string
+    {
+        if ($this->audience) return $this->audience;
+        if ($this->type === 'birthday' && preg_match('/\b(\d{1,3})(?:st|nd|rd|th)?\b/i', $this->name, $m)) {
+            $age = (int) $m[1];
+            return $age <= 12 ? 'kids' : ($age <= 19 ? 'teens' : 'adults');
+        }
+        return match ($this->type) { 'party' => 'adults', default => 'family' };
+    }
 
     public function isHost(?User $u): bool { return $u && $u->id === $this->host_id; }
 

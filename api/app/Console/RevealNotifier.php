@@ -24,14 +24,45 @@ class RevealNotifier
         $push->send($members->push($e->host), $e->name, 'The album is open! See everyone\'s photos ✨', ['event_id' => $e->id, 'screen' => 'album'], 'reveal', 'reveal:'.$e->id.':'.$e->reveal_at->timestamp);
     }
 
-    /** Morning reminder to hosts about to-dos due in the next 24 hours. */
+    /**
+     * To-do reminders for hosts. Runs hourly: a morning digest of what's due in the next 24 hours, and a nudge
+     * about two hours before each to-do is due. Hosts with no phone app (web only) get the same reminders by email.
+     */
     public function reminders(PushService $push): int
     {
-        $tasks = Task::with('event.host')->where('done', false)->whereBetween('due_at', [now(), now()->addDay()])->get()->groupBy('event_id');
+        $sent = 0;
+        $morning = now('Asia/Kolkata')->hour === 9;
+        $tasks = Task::with('event.host.pushTokens')->where('done', false)->whereBetween('due_at', [now(), now()->addDay()])->get()->groupBy('event_id');
         foreach ($tasks as $eventId => $list) {
             $e = $list->first()->event;
-            $push->send([$e->host], $e->name, $list->count() === 1 ? 'Due soon: '.$list->first()->title : $list->count().' to-dos due in the next 24 hours', ['event_id' => $e->id, 'screen' => 'prep'], 'reminders', 'todo:'.$eventId.':'.now()->toDateString());
+            if (! $e || $e->archived) continue;
+            $soon = $list->filter(fn ($t) => $t->due_at->lte(now()->addHours(2)));
+            foreach ($soon as $t) {
+                $sent += (int) $this->remind($push, $e, 'Due soon: '.$t->title, 'Due at '.$t->due_at->timezone('Asia/Kolkata')->format('g:i A').'. Tick it off in '.$e->name.' → To-dos.', 'todo:'.$t->id.':soon');
+            }
+            if ($morning) {
+                $body = $list->count() === 1 ? 'Due in the next 24 hours: '.$list->first()->title : $list->count().' to-dos due in the next 24 hours: '.$list->take(3)->pluck('title')->implode(', ').($list->count() > 3 ? '…' : '');
+                $sent += (int) $this->remind($push, $e, $e->name, $body, 'todo:'.$eventId.':'.now('Asia/Kolkata')->toDateString());
+            }
         }
-        return $tasks->count();
+        return $sent;
+    }
+
+    /** Sends once per key. Returns whether it went out. */
+    private function remind(PushService $push, Event $e, string $title, string $body, string $onceKey): bool
+    {
+        $host = $e->host;
+        if (! ($host->notifyPrefs()['reminders'] ?? true)) return false;
+        if (\Illuminate\Support\Facades\DB::table('notifications_sent')->where('key', $onceKey)->exists()) return false;
+        $push->send([$host], $title, $body, ['event_id' => $e->id, 'screen' => 'prep'], 'reminders', $onceKey);
+        if ($host->pushTokens->isEmpty() && $host->email) {
+            $link = config('afterparty.web_app_url') ? rtrim(config('afterparty.web_app_url'), '/').'/event/'.$e->id.'?tab=prep' : null;
+            try {
+                \Illuminate\Support\Facades\Mail::raw($body.($link ? "\n\nOpen your to-dos: ".$link : ''), fn ($m) => $m->to($host->email)->subject($title));
+            } catch (\Throwable $x) {
+                \Illuminate\Support\Facades\Log::warning('Reminder email failed: '.$x->getMessage());
+            }
+        }
+        return true;
     }
 }

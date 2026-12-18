@@ -41,18 +41,32 @@ export interface Album {
 }
 export interface ScheduleItem { id: number; at: string; title: string; minutes: number; game_id: string | null }
 export interface MenuItem { id: number; section: string; name: string; tags: string[] }
-export interface Task { id: number; phase: 'before' | 'during' | 'after'; title: string; assignee: string | null; due_at: string | null; done: boolean; overdue: boolean }
+export interface Task { id: number; phase: 'before' | 'during' | 'after'; title: string; assignee: string | null; due_at: string | null; done: boolean; overdue: boolean; key?: string | null }
 export interface Gift { id: number; kind: 'return' | 'received'; name: string; qty: number | null; cost: number | null; from_name: string | null; thanked: boolean }
 export interface Plan {
   place_time: { starts_at: string; ends_at: string | null; venue: Venue | null; theme: string | null };
   schedule: ScheduleItem[]; menu: Record<string, MenuItem[]>; tasks: Task[];
   gifts: { returns: Gift[]; received: Gift[]; budget: number };
+  settings: { audience: Audience; audience_picked: boolean; type: string; gift_budget: number | null; currency: string };
+  custom_games: CustomGame[];
+  decor_photos: DecorPhoto[];
+  decor_final: { kind: 'idea'; id: string } | { kind: 'photo'; id: number } | null;
 }
+export type Audience = 'kids' | 'teens' | 'adults' | 'family';
+export interface GameIdea { id: string; name: string; cat: string; mins: number; for: Audience[]; types?: string[]; text: string; how: string[]; need: string }
+export interface CustomGame { id: number; game_id: string; name: string; details: string | null; link: string | null; mins: number }
+export interface GiftIdea { id: string; name: string; emoji: string; price: number; for: Audience[]; types?: string[]; q: string }
+export interface Currency { code: string; symbol: string; per_inr: number; amazon: string }
+export interface DecorIdea { id: string; title: string; scene: string; pal: string[]; themes: string[]; types?: string[]; text: string }
+export interface DecorPhoto { id: number; caption: string | null; url: string; thumb: string }
 export interface Catalog {
   themes: { id: string; label: string; emoji: string }[];
-  decor: Record<string, { title: string; text: string; sw: string[] }[]>;
-  games: Record<string, { id: string; name: string; text: string; mins: number }[]>;
+  decor: DecorIdea[];
+  games: GameIdea[];
   game_cats: { id: string; label: string; emoji: string }[];
+  gift_ideas: GiftIdea[];
+  currencies: Currency[];
+  audiences: { id: Audience; label: string; emoji: string }[];
   tracks: { id: string; title: string; artist: string; bpm: number }[];
   hashtags: Record<string, string[]>;
   venues: Venue[];

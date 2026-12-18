@@ -25,6 +25,10 @@ class MediaController extends Controller
             'avatar' => User::findOrFail($id)->avatar_path,
             'cover' => Event::findOrFail($id)->cover['path'] ?? null,
             'invite' => Event::findOrFail($id)->invite_design['path'] ?? null,
+            'decor' => (function () use ($id, $variant) {
+                $p = \App\Models\DecorPhoto::findOrFail($id);
+                return ($variant === 'thumb' ? $p->thumb_path : $p->web_path) ?? $p->original_path;
+            })(),
             default => null,
         };
         $disk = Storage::disk(config('afterparty.uploads.disk'));

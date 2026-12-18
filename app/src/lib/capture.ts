@@ -22,3 +22,22 @@ export async function shareCardImage(node: unknown, fileName: string, text: stri
   await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: 'Share your invite', UTI: 'public.png' });
   return 'shared';
 }
+
+/** Shares a picture that's already online (a decor photo), or downloads it where sharing files isn't possible. */
+export async function shareImageUrl(url: string, fileName: string, text: string): Promise<'shared' | 'downloaded'> {
+  if (Platform.OS === 'web') {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], fileName + '.jpg', { type: blob.type || 'image/jpeg' });
+    const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
+    if (nav.share && nav.canShare?.({ files: [file] })) { await nav.share({ files: [file], text }); return 'shared'; }
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = href; a.download = fileName + '.jpg'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 5000);
+    return 'downloaded';
+  }
+  const { File: FsFile, Paths } = await import('expo-file-system');
+  const dest = new FsFile(Paths.cache, fileName.replace(/[^\w-]+/g, '-') + '-' + Date.now() + '.jpg');
+  const out = await FsFile.downloadFileAsync(url, dest);
+  await Sharing.shareAsync(out.uri, { mimeType: 'image/jpeg', dialogTitle: 'Share decor', UTI: 'public.jpeg' });
+  return 'shared';
+}

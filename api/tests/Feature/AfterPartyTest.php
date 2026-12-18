@@ -161,6 +161,56 @@ class AfterPartyTest extends TestCase
         $this->post("/api/events/{$e->id}/photos", ['file' => UploadedFile::fake()->create('x.heic', 10, 'image/heic')], ['Accept' => 'application/json'])->assertStatus(422);
     }
 
+    public function test_planning_fits_the_event_and_hosts_can_add_their_own(): void
+    {
+        Storage::fake('local');
+        config(['afterparty.uploads.disk' => 'local']);
+        $host = User::factory()->create(['name' => 'Pooja Shah']);
+        $e = $this->makeEvent($host, ['type' => 'birthday', 'name' => "Aripra's 18 Bday"]);
+        $plan = $this->getJson("/api/events/{$e->id}/plan")->assertOk()->json();
+        $this->assertSame('teens', $plan['settings']['audience']);
+        $this->assertFalse($plan['settings']['audience_picked']);
+        $this->assertSame([], $plan['gifts']['returns']);
+        $titles = collect($plan['tasks'])->pluck('title');
+        $this->assertTrue($titles->contains('Order the birthday cake'));
+        $this->assertFalse($titles->contains('Order marigold garlands'));
+        $this->assertEqualsCanonicalizing(['venue', 'caterer', 'decorator', 'food', 'decor'], collect($plan['tasks'])->pluck('key')->filter()->values()->all());
+
+        // The basics are deletable and don't come back
+        $basic = collect($plan['tasks'])->firstWhere('key', 'caterer')['id'];
+        $this->deleteJson("/api/events/{$e->id}/tasks/$basic")->assertNoContent();
+        $this->assertNull(collect($this->getJson("/api/events/{$e->id}/plan")->json('tasks'))->firstWhere('key', 'caterer'));
+        $this->postJson("/api/events/{$e->id}/tasks", ['title' => 'Order the birthday cake', 'phase' => 'before'])->assertStatus(409);
+
+        $this->patchJson("/api/events/{$e->id}/plan/settings", ['audience' => 'kids', 'gift_budget' => 250, 'currency' => 'INR'])->assertOk()
+            ->assertJsonPath('settings.audience', 'kids')->assertJsonPath('settings.gift_budget', 250);
+        $this->patchJson("/api/events/{$e->id}/plan/settings", ['currency' => 'XYZ'])->assertStatus(422);
+
+        $game = $this->postJson("/api/events/{$e->id}/games", ['name' => 'Pillow fight', 'details' => 'Soft pillows only.', 'link' => 'youtube.com/watch?v=abc'])
+            ->assertCreated()->assertJsonPath('link', 'https://youtube.com/watch?v=abc')->json();
+        $this->postJson("/api/events/{$e->id}/games", ['name' => 'x', 'link' => 'not a link at all'])->assertStatus(422);
+        $this->postJson("/api/events/{$e->id}/schedule", ['game_id' => $game['game_id']])->assertCreated()->assertJsonPath('title', 'Pillow fight');
+        $this->deleteJson("/api/events/{$e->id}/games/{$game['id']}")->assertNoContent();
+        $this->assertFalse(collect($this->getJson("/api/events/{$e->id}/plan")->json('schedule'))->contains('game_id', $game['game_id']));
+
+        $photo = $this->post("/api/events/{$e->id}/decor/photos", ['file' => UploadedFile::fake()->image('stage.jpg', 800, 600)], ['Accept' => 'application/json'])->assertCreated()->json();
+        $this->get($photo['thumb'])->assertOk();
+        $this->putJson("/api/events/{$e->id}/decor/final", ['kind' => 'idea', 'id' => 'nope'])->assertStatus(422);
+        $p = $this->putJson("/api/events/{$e->id}/decor/final", ['kind' => 'photo', 'id' => $photo['id']])->assertOk()->json();
+        $this->assertTrue(collect($p['tasks'])->firstWhere('key', 'decor')['done']);
+        $this->deleteJson("/api/events/{$e->id}/decor/photos/{$photo['id']}")->assertNoContent();
+        $this->assertNull($this->getJson("/api/events/{$e->id}/plan")->json('decor_final'));
+
+        // A to-do due within two hours gets one reminder, not one per run
+        $this->postJson("/api/events/{$e->id}/tasks", ['title' => 'Pick up balloons', 'phase' => 'before', 'due_at' => now()->addHour()->toIso8601String()])->assertCreated();
+        $n = app(\App\Console\RevealNotifier::class);
+        $this->assertGreaterThanOrEqual(1, $n->reminders(app(\App\Services\PushService::class)));
+        $this->assertDatabaseHas('notifications_sent', ['key' => 'todo:'.\App\Models\Task::where('title', 'Pick up balloons')->value('id').':soon']);
+        $before = \DB::table('notifications_sent')->count();
+        $n->reminders(app(\App\Services\PushService::class));
+        $this->assertSame($before, \DB::table('notifications_sent')->count());
+    }
+
     public function test_planning_is_host_only_and_schedule_moves_with_start(): void
     {
         [$host, $g] = User::factory()->count(2)->create();
@@ -168,7 +218,8 @@ class AfterPartyTest extends TestCase
         $plan = $this->getJson("/api/events/{$e->id}/plan")->assertOk()->json();
         $this->assertCount(7, $plan['schedule']);
         $this->assertArrayHasKey('mocktails', $plan['menu']);
-        $this->assertSame(10 * 120 + 10 * 80, $plan['gifts']['budget']); // starter return gifts, 10 guests minimum
+        $this->assertSame(0, $plan['gifts']['budget']); // no return gifts are pre-filled any more
+        $this->assertSame('family', $plan['settings']['audience']);
 
         $first = $plan['schedule'][0]['at'];
         $this->patchJson("/api/events/{$e->id}", ['starts_at' => $e->starts_at->copy()->addHours(2)->toIso8601String()])->assertOk();

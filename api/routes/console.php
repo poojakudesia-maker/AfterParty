@@ -11,10 +11,10 @@ Artisan::command('afterparty:reveals', function (RevealNotifier $n, PushService 
 
 Artisan::command('afterparty:reminders', function (RevealNotifier $n, PushService $push) {
     $this->info('Reminders sent for '.$n->reminders($push).' event(s).');
-})->purpose('Remind hosts about to-dos due in the next 24 hours');
+})->purpose('Remind hosts about to-dos: a 9am digest and a nudge two hours before each is due');
 
 // cPanel cron: * * * * * cd /home/USER/afterparty-api && php artisan schedule:run >> /dev/null 2>&1
 Schedule::command('afterparty:reveals')->everyMinute()->withoutOverlapping();
-Schedule::command('afterparty:reminders')->dailyAt('09:00')->timezone('Asia/Kolkata');
+Schedule::command('afterparty:reminders')->hourly()->withoutOverlapping();
 Schedule::command('sanctum:prune-expired --hours=24')->daily();
 Schedule::command('auth:clear-resets')->hourly();

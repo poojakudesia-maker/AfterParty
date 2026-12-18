@@ -9,7 +9,8 @@ import type { EventFull } from '@/lib/types';
 import { ErrorState, Header, IconButton, Loading, Seg } from '@/components/ui';
 import { Overview } from '@/components/event/overview';
 import { Guests } from '@/components/event/guests';
-import { ScheduleTab, MenuTab, GamesTab, GiftsTab, DecorTab, PrepTab } from '@/components/event/plan';
+import { ScheduleTab, MenuTab } from '@/components/event/plan';
+import { GamesTab, GiftsTab, DecorTab, PrepTab } from '@/components/event/plan-ideas';
 import { AlbumTab } from '@/components/event/album';
 import { RecapTab } from '@/components/event/recap';
 
