@@ -105,7 +105,7 @@ function RevealSheet({ visible, onClose, locked, onSet, eventEnd }: { visible: b
 /** Story-style unlock with falling confetti. Skipped when the OS asks for reduced motion. */
 function Unlock() {
   const { c } = useApp();
-  const pieces = useRef([...Array(24)].map(() => ({ x: Math.random(), d: 900 + Math.random() * 900, v: new Animated.Value(0), col: ['#FF6B3D', '#FFC93C', '#FF5C93', '#3DDC97', '#6EC8FF'][Math.floor(Math.random() * 5)] }))).current;
+  const pieces = useRef([...Array(24)].map(() => ({ x: Math.random(), d: 900 + Math.random() * 900, v: new Animated.Value(0), col: ['#B27CFF', '#FFC93C', '#FF5C93', '#3DDC97', '#6EC8FF'][Math.floor(Math.random() * 5)] }))).current;
   useEffect(() => {
     AccessibilityInfo.isReduceMotionEnabled().then(reduce => {
       pieces.forEach(p => (reduce ? p.v.setValue(1) : Animated.timing(p.v, { toValue: 1, duration: p.d, useNativeDriver: true }).start()));

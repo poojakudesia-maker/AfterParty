@@ -1,18 +1,18 @@
-/** "Golden hour" palette from the prototype. Every text colour passes WCAG AA on the surfaces it sits on. */
+/** "Royal night" palette: royal purple with gold accents. Every text colour passes WCAG AA on the surfaces it sits on. */
 export const palettes = {
   dark: {
-    bg: '#14100D', surface: '#1F1915', surface2: '#2A221C', line: '#3A2F27',
-    text: '#FFF3EA', text2: '#D9C6B8', text3: '#A8968A',
-    brand: '#FF6B3D', brandInk: '#1A0B05', brandSoft: 'rgba(255,107,61,0.16)',
+    bg: '#110C1A', surface: '#1B1427', surface2: '#261C35', line: '#3A2D4D',
+    text: '#F7F1FF', text2: '#D6CAE6', text3: '#A898BC',
+    brand: '#B27CFF', brandInk: '#14061F', brandSoft: 'rgba(178,124,255,0.18)',
     sun: '#FFC93C', sunInk: '#231700', hot: '#FF5C93', mint: '#3DDC97', sky: '#6EC8FF',
-    danger: '#FF7A7A', overlay: 'rgba(10,7,5,0.72)',
+    danger: '#FF7A7A', overlay: 'rgba(8,4,14,0.74)',
   },
   light: {
-    bg: '#FFF7F0', surface: '#FFFFFF', surface2: '#FBEDE2', line: '#EBD9CB',
-    text: '#22160F', text2: '#5A473B', text3: '#7A6658',
-    brand: '#B83C0B', brandInk: '#FFFFFF', brandSoft: 'rgba(184,60,11,0.10)',
+    bg: '#FBF7FF', surface: '#FFFFFF', surface2: '#F1E9FC', line: '#DDD0EF',
+    text: '#1C1228', text2: '#4F4162', text3: '#6D5E82',
+    brand: '#6B21D6', brandInk: '#FFFFFF', brandSoft: 'rgba(107,33,214,0.10)',
     sun: '#FFC93C', sunInk: '#231700', hot: '#C2185B', mint: '#0F7A4F', sky: '#1565C0',
-    danger: '#B3261E', overlay: 'rgba(34,22,15,0.55)',
+    danger: '#B3261E', overlay: 'rgba(28,18,40,0.55)',
   },
 };
 export type Palette = typeof palettes.dark;

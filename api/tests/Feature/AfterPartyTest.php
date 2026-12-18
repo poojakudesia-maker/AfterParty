@@ -247,6 +247,11 @@ class AfterPartyTest extends TestCase
         $sig = hash_hmac('sha256', 'order_WEB|pay_9', 'sekret');
         $this->post('/pay/callback?web=1', ['razorpay_order_id' => 'order_WEB', 'razorpay_payment_id' => 'pay_9', 'razorpay_signature' => $sig])
             ->assertRedirect('https://party.example/pay-done?status=paid&order=order_WEB');
-        $this->get('/i/'.$e->invite_token)->assertOk()->assertSee('https://party.example/join/'.$e->invite_token, false);
+        // No store app yet: the invite link must not point iOS at an app that isn't installed.
+        $this->get('/i/'.$e->invite_token)->assertOk()->assertSee('https://party.example/join/'.$e->invite_token, false)
+            ->assertSee('location.replace', false)->assertDontSee('afterparty://', false);
+        config(['afterparty.native_app_live' => true]);
+        $this->get('/i/'.$e->invite_token)->assertSee('afterparty://join/'.$e->invite_token, false);
+        $this->getJson('/api/events/'.$e->id)->assertJsonPath('invite.message', "I'm planning the party with PhotoDump, so you can RSVP and add your photos to our shared album:");
     }
 }

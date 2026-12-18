@@ -13,6 +13,18 @@ import type { ViewRef } from '@/components/invite-card';
 import { shareCardImage } from '@/lib/capture';
 
 /** Edit the words, preview, then share. Needs a chosen design, and closes once the event starts. */
+/** What lands in WhatsApp: the title, the host's note, the link, then why the app is worth opening. */
+function inviteText(title: string, message: string, url: string) {
+  const t = title.trim();
+  const head = /\p{Extended_Pictographic}\s*$/u.test(t) ? t : `${t} 🎉`;
+  return [head, message.trim(), url, WHY].join('\n\n');
+}
+const WHY = `Why PhotoDump works for small events:
+
+• One link handles the RSVP and the shared album, so there's nothing else to set up.
+• Guests add their photos straight from their phones, so everyone's pictures end up in one place.
+• It's free to start and simple enough for a family party or a group of friends.`;
+
 export default function InviteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { toast, handleError } = useApp(); const router = useRouter();
@@ -30,7 +42,7 @@ export default function InviteScreen() {
   async function share() {
     try {
       if (title !== e.invite.title || message !== e.invite.message) await api(`/events/${e.id}/invite`, { method: 'PATCH', body: { title, message } });
-      const r = await Share.share({ message: `${title}\n\n${message}\n\nRSVP and join the album: ${e.invite.url}`, title });
+      const r = await Share.share({ message: inviteText(title, message, e.invite.url), title });
       if (r.action === Share.sharedAction) { ev.setData(await api<EventFull>(`/events/${e.id}/invite/shared`, { body: { count: 1 } })); toast('Invite sent 💌', { type: 'success' }); }
     } catch (x) { handleError(x); }
   }
@@ -40,7 +52,7 @@ export default function InviteScreen() {
     if (!card.current) return;
     setImaging(true);
     try {
-      const text = `${title}\n\n${message}\n\nRSVP and join the album: ${e.invite.url}`;
+      const text = inviteText(title, message, e.invite.url);
       await Clipboard.setStringAsync(text);
       const how = await shareCardImage(card.current, (e.name || 'invite').replace(/[^\w\- ]+/g, '').trim() || 'invite', text);
       toast(how === 'downloaded' ? 'Image saved. The invite text and link are copied too.' : 'Invite text and link copied. Paste them with the image.', { type: 'success' });

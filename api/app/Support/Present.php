@@ -102,7 +102,10 @@ class Present
             'reveal_changed_at' => $e->reveal_changed_at?->toIso8601String(),
             'invite' => [
                 'title' => $e->invite_title ?? $e->name,
-                'message' => $e->invite_message ?? "You're invited! RSVP and add your photos to our shared album.",
+                // A message saved as the old stock line counts as unedited and gets the new one.
+                'message' => in_array($e->invite_message, [null, '', "You're invited! RSVP and add your photos to our shared album."], true)
+                    ? "I'm planning the party with PhotoDump, so you can RSVP and add your photos to our shared album:"
+                    : $e->invite_message,
                 'design' => self::design($e),
                 'sharing_open' => $e->inviteSharingOpen(),
                 'url' => rtrim(config('afterparty.invite_base_url'), '/').'/'.$e->invite_token,

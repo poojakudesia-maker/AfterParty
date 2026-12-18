@@ -42,6 +42,9 @@ return [
     'app_scheme' => env('APP_SCHEME', 'afterparty'),
     // Where the browser version of the app lives (e.g. https://yourdomain.in). Used for payment returns and invite links.
     'web_app_url' => env('WEB_APP_URL'),
+    // Set true once the app is in the App Store / Play Store. Until then invite links skip the app and open the browser version,
+    // because iOS shows "the application couldn't be opened" when a link points at an app that isn't installed.
+    'native_app_live' => (bool) env('NATIVE_APP_LIVE', false),
 
     // Link guests open. Points at a page that opens the app (or the store).
     'invite_base_url' => env('INVITE_BASE_URL', env('APP_URL').'/i'),

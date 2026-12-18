@@ -4,13 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pay · AfterParty</title>
 <style>
-  body{margin:0;font-family:system-ui,sans-serif;background:#14100D;color:#FFF3EA;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#110C1A;color:#F7F1FF;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}
   .card{max-width:360px;width:100%}
   h1{font-size:24px;margin:8px 0}
-  p{color:#D9C6B8}
+  p{color:#D6CAE6}
   button,a.btn{display:block;width:100%;min-height:50px;border-radius:999px;border:0;font-weight:700;font-size:16px;margin-top:12px;text-decoration:none;line-height:50px}
-  button{background:#FF6B3D;color:#1A0B05}
-  a.btn{background:transparent;color:#FF6B3D}
+  button{background:#B27CFF;color:#14061F}
+  a.btn{background:transparent;color:#B27CFF}
 </style>
 </head>
 <body>
@@ -31,7 +31,7 @@
     key: @json($key), order_id: @json($p->order_id), amount: {{ $p->amount_paise }}, currency: 'INR',
     name: 'AfterParty', description: @json($label),
     prefill: { name: @json($p->user->name), email: @json($p->user->email) },
-    theme: { color: '#FF6B3D' },
+    theme: { color: '#B27CFF' },
     handler: function (r) {
       f.razorpay_order_id.value = r.razorpay_order_id; f.razorpay_payment_id.value = r.razorpay_payment_id; f.razorpay_signature.value = r.razorpay_signature; f.submit();
     },

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { DateField, TimeField } from '../date-time-field';
 import { Pressable, Text, View } from 'react-native';
 import { api } from '@/lib/api';
-import { useApp } from '@/lib/app-state';
+import { useApp, useColors } from '@/lib/app-state';
 import { fmtDate, fmtTime, fromInputs, money, plural, toDateInput, toTimeInput } from '@/lib/format';
 import { useLoad } from '@/lib/use-load';
 import type { EventFull, Gift, MenuItem, Plan, Task } from '@/lib/types';
@@ -28,7 +28,7 @@ function PlanShell({ plan, children }: { plan: ReturnType<typeof usePlan>; child
 
 /* ---------------- Schedule: place, time and run of show ---------------- */
 export function ScheduleTab({ e, setEvent }: TabProps) {
-  const plan = usePlan(e.id);
+  const plan = usePlan(e.id); const c = useColors();
   const { toast, handleError } = useApp();
   const [time, setTime] = useState(toTimeInput(new Date(e.starts_at)));
   const [title, setTitle] = useState('');
@@ -60,7 +60,7 @@ export function ScheduleTab({ e, setEvent }: TabProps) {
         <Between><H3>How the night unfolds</H3><Small muted>{plural(p.schedule.length, 'moment')}</Small></Between>
         {!p.schedule.length ? <Small muted>Nothing planned yet. Add the first moment below.</Small> : p.schedule.map(s => <Between key={s.id}>
           <View style={{ flex: 1, flexDirection: 'row', gap: 10 }}>
-            <Text style={{ width: 72, fontWeight: '800', fontSize: 13, color: '#FF6B3D' }}>{fmtTime(s.at)}</Text>
+            <Text style={{ width: 72, fontWeight: '800', fontSize: 13, color: c.brand }}>{fmtTime(s.at)}</Text>
             <View style={{ flex: 1 }}><T>{s.title}</T>{s.minutes || s.game_id ? <XS muted>{s.minutes ? s.minutes + ' min' : ''}{s.game_id ? ' · game' : ''}</XS> : null}</View>
           </View>
           <IconButton label={'Remove ' + s.title} icon="✕" onPress={async () => {

@@ -57,7 +57,7 @@ export default function Upload() {
           </Between>
           <Progress value={mine.length ? (done + mine.filter(x => x.status === 'uploading').reduce((n, x) => n + x.progress, 0)) / mine.length : 0} />
           {mine.map(x => <Row key={x.id} style={{ paddingVertical: 4 }}>
-            <View style={{ width: 56, height: 56, borderRadius: 10, overflow: 'hidden', backgroundColor: '#2A221C' }}>
+            <View style={{ width: 56, height: 56, borderRadius: 10, overflow: 'hidden', backgroundColor: '#261C35' }}>
               <Image source={{ uri: x.uri }} style={{ width: 56, height: 56 }} contentFit="cover" />
               {x.kind === 'video' ? <Text style={{ position: 'absolute', bottom: 2, right: 4, color: '#fff', fontSize: 10, fontWeight: '800' }}>▶ {x.duration ? Math.round(x.duration / 1000) + 's' : ''}</Text> : null}
             </View>
