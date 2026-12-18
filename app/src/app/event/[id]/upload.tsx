@@ -6,10 +6,18 @@ import * as ImagePicker from 'expo-image-picker';
 import { useApp } from '@/lib/app-state';
 import { plural } from '@/lib/format';
 import { useUploads, UploadItem } from '@/lib/uploads';
+import { AccountNeeded } from '@/components/account-needed';
 import { Banner, Between, Button, Empty, H2, Header, IconButton, Progress, Row, Screen, Seg, Small, T } from '@/components/ui';
 
 /** Camera or gallery multi-pick, then a live queue: per-photo progress, retry, cancel with undo, offline wait. */
-export default function Upload() {
+export default function UploadGate() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { me } = useApp();
+  if (me?.is_guest) return <AccountNeeded title="Add photos" why="To add your photos to the album, create a free account. That way your photos stay yours and you can download them later." next={'/event/' + id + '/upload'} />;
+  return <Upload />;
+}
+
+function Upload() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const eventId = Number(id);
   const { me, toast, offline, openPaywall } = useApp(); const router = useRouter();

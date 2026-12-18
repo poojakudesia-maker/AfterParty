@@ -23,6 +23,20 @@ class AuthController extends ApiController
         return response()->json(['token' => $this->token($user, $r), 'user' => Present::user($user, true)], 201);
     }
 
+    /** A guest who RSVP'd with name + phone adds an email and password. Same user, so their RSVPs and albums stay. */
+    public function upgrade(Request $r)
+    {
+        $u = $r->user();
+        abort_unless($u->is_guest, 409, 'You already have an account.');
+        $data = $r->validate([
+            'name' => ['required', 'string', 'min:2', 'max:60'],
+            'email' => ['required', 'email', 'max:120', 'unique:users,email'],
+            'password' => ['required', PasswordRule::min(8)],
+        ], ['email.unique' => 'An account with this email already exists. Log in instead.']);
+        $u->forceFill(['name' => trim($data['name']), 'email' => strtolower($data['email']), 'password' => $data['password'], 'is_guest' => false])->save();
+        return ['user' => Present::user($u, true)];
+    }
+
     /** Five wrong passwords lock the account for 30 seconds, like the prototype's OTP lockout. */
     public function login(Request $r)
     {

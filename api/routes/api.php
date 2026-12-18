@@ -31,9 +31,11 @@ Route::prefix('auth')->middleware('throttle:auth')->group(function () {
 
 // Invite preview works logged out.
 Route::get('/join/{token}', [JoinController::class, 'show']);
+Route::post('/join/{token}/guest', [JoinController::class, 'guest'])->middleware('throttle:auth');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+    Route::post('/auth/upgrade', [AuthController::class, 'upgrade']);
 
     Route::get('/me', [MeController::class, 'show']);
     Route::patch('/me', [MeController::class, 'update']);

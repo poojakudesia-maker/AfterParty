@@ -161,6 +161,40 @@ class AfterPartyTest extends TestCase
         $this->post("/api/events/{$e->id}/photos", ['file' => UploadedFile::fake()->create('x.heic', 10, 'image/heic')], ['Accept' => 'application/json'])->assertStatus(422);
     }
 
+    public function test_guests_rsvp_with_name_and_phone_and_sign_up_to_upload(): void
+    {
+        $host = User::factory()->create();
+        $e = $this->makeEvent($host);
+        $this->postJson("/api/events/{$e->id}/guests", ['guests' => [['name' => 'Asha', 'contact' => '+91 98765 43210']]])->assertSuccessful();
+        app('auth')->forgetGuards();
+
+        $this->postJson('/api/join/'.$e->invite_token.'/guest', ['name' => 'A', 'phone' => '9876543210'])->assertStatus(422)->assertJsonValidationErrors(['name']);
+        $this->postJson('/api/join/'.$e->invite_token.'/guest', ['name' => 'Asha', 'phone' => '123'])->assertStatus(422)->assertJsonValidationErrors(['phone']);
+        $res = $this->postJson('/api/join/'.$e->invite_token.'/guest', ['name' => 'Asha Rao', 'phone' => '098765 43210'])->assertCreated()->assertJsonPath('user.is_guest', true)->json();
+        // Took over the row the host made for that number, so no duplicate guest
+        $this->assertSame(1, $e->guests()->count());
+        $this->assertNotNull($e->guests()->first()->user_id);
+
+        app('auth')->forgetGuards();
+        $this->withToken($res['token'])->postJson('/api/join/'.$e->invite_token.'/rsvp', ['rsvp' => 'going'])->assertOk();
+        $this->withToken($res['token'])->postJson("/api/events/{$e->id}/photos", ['file' => UploadedFile::fake()->image('a.jpg')])->assertForbidden()->assertJsonPath('needs_account', true);
+        $this->withToken($res['token'])->postJson('/api/events', ['type' => 'party', 'name' => 'Mine', 'starts_at' => now()->addDay()->toIso8601String()])->assertForbidden();
+
+        // Same number again on another phone finds the same guest
+        app('auth')->forgetGuards();
+        $again = $this->postJson('/api/join/'.$e->invite_token.'/guest', ['name' => 'Asha Rao', 'phone' => '9876543210'])->assertCreated()->json();
+        $this->assertSame($res['user']['id'], $again['user']['id']);
+
+        // Sign up keeps the RSVP; then uploads work and the number can no longer be used without a password
+        app('auth')->forgetGuards();
+        $this->withToken($res['token'])->postJson('/api/auth/upgrade', ['name' => 'Asha Rao', 'email' => 'asha@example.com', 'password' => 'secret123'])->assertOk()->assertJsonPath('user.is_guest', false);
+        $this->assertSame('going', $e->guests()->first()->rsvp);
+        $this->withToken($res['token'])->post("/api/events/{$e->id}/photos", ['file' => UploadedFile::fake()->image('a.jpg')], ['Accept' => 'application/json'])->assertCreated();
+        app('auth')->forgetGuards();
+        $this->postJson('/api/join/'.$e->invite_token.'/guest', ['name' => 'Someone', 'phone' => '9876543210'])->assertStatus(422)->assertJsonPath('login', true);
+        $this->postJson('/api/auth/login', ['email' => 'asha@example.com', 'password' => 'secret123'])->assertOk();
+    }
+
     public function test_planning_fits_the_event_and_hosts_can_add_their_own(): void
     {
         Storage::fake('local');

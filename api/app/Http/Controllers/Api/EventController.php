@@ -24,6 +24,7 @@ class EventController extends ApiController
 
     public function store(Request $r)
     {
+        $this->fullAccountOnly($r, 'host an event');
         $data = $this->validated($r, true);
         $me = $r->user();
         if (! empty($data['is_client'])) {

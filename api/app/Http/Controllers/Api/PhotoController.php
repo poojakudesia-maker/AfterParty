@@ -48,6 +48,7 @@ class PhotoController extends ApiController
     public function store(Request $r, Event $event, ImageService $img, PushService $push)
     {
         $this->memberOnly($r, $event);
+        $this->fullAccountOnly($r, 'add photos');
         $me = $r->user();
         $r->validate([
             'file' => ['required', 'file', 'mimetypes:image/jpeg,image/png,image/webp,video/mp4,video/quicktime'],

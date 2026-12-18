@@ -29,7 +29,7 @@ export default function Profile() {
         <Pressable accessibilityRole="button" accessibilityLabel="Change profile photo" onPress={avatar}><Avatar name={me.name} url={me.avatar_url} size={84} /></Pressable>
         {editing ? <Row style={{ width: '100%' }}><Field value={name} onChangeText={setName} style={{ flex: 1 }} accessibilityLabel="Your name" />
           <Button small title="Save" onPress={async () => { if (name.trim().length < 2) { toast('Name is too short', { type: 'error' }); return; } await patch({ name: name.trim() }, 'Name updated'); setEditing(false); }} /></Row>
-          : <><H2>{me.name}</H2><Small muted>{me.email}</Small><Button small kind="ghost" title="Edit name" onPress={() => setEditing(true)} /></>}
+          : <><H2>{me.name}</H2><Small muted>{me.email ?? (me.phone ? 'Guest · ' + me.phone : 'Guest')}</Small>{me.is_guest ? <Button small title="Create a free account" onPress={() => router.push({ pathname: '/login', params: { mode: 'register', next: '/home' } })} /> : null}<Button small kind="ghost" title="Edit name" onPress={() => setEditing(true)} /></>}
       </Card>
 
       <Card>

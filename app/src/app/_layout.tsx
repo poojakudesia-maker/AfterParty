@@ -3,7 +3,7 @@ import { isWideWeb, PHONE_WIDTH } from '@/lib/frame';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect } from 'react';
 import { useWindowDimensions, View } from 'react-native';
-import { Stack, useRouter, useSegments } from 'expo-router';
+import { Stack, useRouter, useSegments, useGlobalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
@@ -13,6 +13,7 @@ import { UploadProvider } from '@/lib/uploads';
 import { registerForPush } from '@/lib/push';
 import { OfflineBar, Toasts } from '@/components/ui';
 import { PaywallSheet } from '@/components/paywall';
+import { safeNext } from '@/lib/nav';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -27,6 +28,7 @@ function Gate() {
   useInviteFonts();
   const segments = useSegments();
   const router = useRouter();
+  const params = useGlobalSearchParams<{ next?: string }>();
 
   useEffect(() => { if (ready) SplashScreen.hideAsync().catch(() => {}); }, [ready]);
 
@@ -34,8 +36,11 @@ function Gate() {
     if (!ready) return;
     const first = segments[0] ?? 'index';
     if (!me && !PUBLIC.has(first)) router.replace('/welcome');
-    if (me && (first === 'welcome' || first === 'login')) router.replace('/home');
-  }, [ready, me, segments, router]);
+    // Signed in on the welcome or login screen: go where they were heading (an invite they signed up from), else Home.
+    // Guests who RSVP'd with a phone number can still open login to make a full account.
+    // When login has a `next`, the login screen sends them there itself.
+    if (me && (first === 'welcome' || (first === 'login' && !me.is_guest && !safeNext(params.next)))) router.replace(safeNext(params.next) ?? '/home');
+  }, [ready, me, segments, router, params.next]);
 
   useEffect(() => { if (me) registerForPush(); }, [me?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 

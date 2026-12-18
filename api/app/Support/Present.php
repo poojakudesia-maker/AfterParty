@@ -23,6 +23,8 @@ class Present
         if ($self) {
             $out += [
                 'email' => $u->email,
+                'is_guest' => (bool) $u->is_guest,
+                'phone' => $u->phone,
                 'default_privacy' => $u->default_privacy,
                 'theme' => $u->theme,
                 'notify' => $u->notifyPrefs(),

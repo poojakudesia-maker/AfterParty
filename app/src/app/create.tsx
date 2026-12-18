@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { api, ApiError } from '@/lib/api';
+import { AccountNeeded } from '@/components/account-needed';
 import { useApp } from '@/lib/app-state';
 import { fromInputs, toDateInput, toTimeInput, typeEmoji } from '@/lib/format';
 import { radius } from '@/lib/theme';
@@ -18,7 +19,13 @@ const STEPS = ['What', 'Name', 'When', 'Where', 'Look'];
  * Every change is saved as a draft on this device, so leaving, going back or closing the app never loses it.
  * Home shows the draft with a "Finish" button that brings the person back to the step they left.
  */
-export default function Create() {
+export default function CreateGate() {
+  const { me } = useApp();
+  if (me?.is_guest) return <AccountNeeded title="New event" why="Hosting your own event needs a free account, so you can manage guests, plans and the album." next="/create" />;
+  return <Create />;
+}
+
+function Create() {
   const { client } = useLocalSearchParams<{ client?: string }>();
   const { catalog, c, toast, handleError } = useApp(); const router = useRouter();
   const [step, setStep] = useState(0);

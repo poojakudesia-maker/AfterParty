@@ -34,7 +34,7 @@ class GuestController extends ApiController
             'add_first_n' => ['sometimes', 'boolean'],
         ], ['guests.*.contact.required' => 'Each guest needs a phone number or email.']);
 
-        $norm = fn ($c) => str_contains($c, '@') ? strtolower(trim($c)) : preg_replace('/\D+/', '', preg_replace('/^\+?91/', '', trim($c)));
+        $norm = fn ($c) => str_contains($c, '@') ? strtolower(trim($c)) : \App\Support\Phone::norm($c);
         $existing = $event->guests()->pluck('contact')->filter()->map($norm)->flip();
         $fresh = []; $dupes = [];
         foreach ($r->guests as $g) {

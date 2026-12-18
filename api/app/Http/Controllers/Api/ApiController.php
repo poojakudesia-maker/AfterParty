@@ -11,6 +11,14 @@ abstract class ApiController extends Controller
 {
     protected function me(Request $r): User { return $r->user(); }
 
+    /** Guests who RSVP'd with just a name and number can look around; adding photos or hosting needs a full account. */
+    protected function fullAccountOnly(Request $r, string $why): void
+    {
+        if ($r->user()?->is_guest) {
+            abort(response()->json(['message' => 'Create a free account to '.$why.'. It keeps your RSVP.', 'needs_account' => true], 403));
+        }
+    }
+
     protected function hostOnly(Request $r, Event $e): void
     {
         abort_unless($e->isHost($r->user()), 403, 'Only the host can do this.');
