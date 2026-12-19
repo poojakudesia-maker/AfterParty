@@ -1,4 +1,4 @@
-# AfterParty app
+# PhotoDump app
 
 Expo Router + TypeScript. Screens live in `src/app/` (the file path is the route), shared UI in `src/components/`, and the API client, upload queue and app state in `src/lib/`.
 

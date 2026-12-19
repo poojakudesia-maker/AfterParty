@@ -72,7 +72,7 @@ export function Guests({ e, reload: reloadEvent }: TabProps) {
         list.data.data.map(g => <Between key={g.id} style={{ paddingVertical: 8 }}>
           <Row style={{ flex: 1 }}>
             <Avatar name={g.name ?? g.contact} url={g.avatar_url} size={40} />
-            <View style={{ flex: 1 }}><T numberOfLines={1} style={{ fontWeight: '700' }}>{g.name ?? 'No name'}</T><Small muted numberOfLines={1}>{g.contact}{g.on_app ? ' · on AfterParty' : ''}</Small></View>
+            <View style={{ flex: 1 }}><T numberOfLines={1} style={{ fontWeight: '700' }}>{g.name ?? 'No name'}</T><Small muted numberOfLines={1}>{g.contact}{g.on_app ? ' · on PhotoDump' : ''}</Small></View>
           </Row>
           {g.rsvp ? <Sticker tone={g.rsvp === 'going' ? 'mint' : g.rsvp === 'maybe' ? 'sun' : 'line'} label={{ going: 'Going', maybe: 'Maybe', no: 'No' }[g.rsvp]} /> : <Small faint>Waiting</Small>}
           <Button small kind="ghost" title="✕" accessibilityLabel={'Remove ' + (g.name ?? g.contact)} onPress={async () => {
@@ -91,7 +91,7 @@ export function Guests({ e, reload: reloadEvent }: TabProps) {
 
       <Sheet visible={sheet === 'contacts'} onClose={() => setSheet(null)} title="Pick from contacts">
         {Platform.OS === 'web' ? <Banner>Contacts work in the phone app. Add guests by hand here.</Banner> : denied ? <>
-          <Banner tone="warn">AfterParty can't see your contacts. You can allow it in Settings, or add guests by hand.</Banner>
+          <Banner tone="warn">PhotoDump can't see your contacts. You can allow it in Settings, or add guests by hand.</Banner>
           <Button kind="secondary" title="Try again" onPress={openContacts} />
         </> : !contacts ? <Loading /> : <>
           {contacts.map(ct => {

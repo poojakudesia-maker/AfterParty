@@ -1,4 +1,4 @@
-# AfterParty API
+# PhotoDump API
 
 Laravel 13 JSON API. Routes are in `routes/api.php`, controllers in `app/Http/Controllers/Api/`, business rules (limits, prices, upload sizes) in `config/afterparty.php`, and the catalog of themes, games, menus and invite templates in `resources/catalog/catalog.json`.
 

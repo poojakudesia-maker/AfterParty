@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 /**
  * Razorpay Standard Checkout in a browser tab the app opens (works in Expo Go, no native SDK).
  * The app gets a signed link from /api/payments/order; the callback verifies the signature and
- * sends the browser back to the app with afterparty://pay?status=…, or to the web app's /pay-done when ?web=1.
+ * sends the browser back to the app with photodump://pay?status=…, or to the web app's /pay-done when ?web=1.
  */
 class CheckoutController extends Controller
 {
@@ -50,6 +50,6 @@ class CheckoutController extends Controller
         if ($web && config('afterparty.web_app_url')) {
             return rtrim(config('afterparty.web_app_url'), '/').'/pay-done?status='.$status.'&order='.urlencode($p->order_id);
         }
-        return config('afterparty.app_scheme', 'afterparty').'://pay?status='.$status.'&order='.urlencode($p->order_id);
+        return config('afterparty.app_scheme', 'photodump').'://pay?status='.$status.'&order='.urlencode($p->order_id);
     }
 }

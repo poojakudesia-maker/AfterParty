@@ -245,6 +245,6 @@ export function OfflineBar() {
   // A browser that says it's online but can't reach us means the server is the problem, not the user's connection.
   const serverDown = Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.onLine;
   return <View accessibilityRole="alert" style={{ paddingTop: ins.top + 6, paddingBottom: 6, paddingHorizontal: 12, backgroundColor: c.sun, alignItems: 'center' }}>
-    <Text style={{ color: c.sunInk, fontWeight: '700', fontSize: 13, textAlign: 'center' }}>{serverDown ? '⚠️ Can\'t reach AfterParty right now. Retrying…' : '📡 You\'re offline. Uploads will wait for you.'}</Text>
+    <Text style={{ color: c.sunInk, fontWeight: '700', fontSize: 13, textAlign: 'center' }}>{serverDown ? '⚠️ Can\'t reach PhotoDump right now. Retrying…' : '📡 You\'re offline. Uploads will wait for you.'}</Text>
   </View>;
 }

@@ -1,4 +1,4 @@
-# Launch AfterParty on Hostinger
+# Launch PhotoDump on Hostinger
 
 Hostinger uses **hPanel**, not cPanel, and it won't point a subdomain at a folder outside `public_html`. So the backend lives outside `public_html`, and the `api` subdomain gets three small "bridge" files that load it from there.
 

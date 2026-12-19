@@ -39,11 +39,11 @@ eas submit --platform android
 eas submit --platform ios
 ```
 
-The bundle identifier and package are `in.afterparty.app` in `app.json`. Change them before the first store build if you want a different ID, because the stores don't let you change it later.
+The bundle identifier and package are `in.photodump.app` in `app.json`. Change them before the first store build if you want a different ID, because the stores don't let you change it later.
 
 ## Links into the app
 
-The app uses the `afterparty://` scheme, so payment returns and notification taps open the right screen. Invite links are web links (`https://api.yourdomain.in/i/{code}`): the page there shows the event and tries to open the app. If the app isn't installed it tells the guest to install it and open the link again. Add your store links to `api/resources/views/invite-link.blade.php` once the app is listed. To have invite links open the app directly without the page, set up iOS universal links and Android app links on your domain later.
+The app uses the `photodump://` scheme, so payment returns and notification taps open the right screen. Invite links are web links (`https://api.yourdomain.in/i/{code}`): the page there shows the event and tries to open the app. If the app isn't installed it tells the guest to install it and open the link again. Add your store links to `api/resources/views/invite-link.blade.php` once the app is listed. To have invite links open the app directly without the page, set up iOS universal links and Android app links on your domain later.
 
 ## Store review checklist
 

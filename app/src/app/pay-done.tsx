@@ -5,5 +5,5 @@ import { Empty, Screen } from '@/components/ui';
 export default function PayDone() {
   const { status } = useLocalSearchParams<{ status?: string }>();
   const ok = status === 'paid';
-  return <Screen><Empty emoji={ok ? '🎉' : '↩️'} title={ok ? 'Payment done' : 'Payment not completed'} text="You can close this window and go back to AfterParty." /></Screen>;
+  return <Screen><Empty emoji={ok ? '🎉' : '↩️'} title={ok ? 'Payment done' : 'Payment not completed'} text="You can close this window and go back to PhotoDump." /></Screen>;
 }

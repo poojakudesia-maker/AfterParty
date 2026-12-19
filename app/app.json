@@ -1,15 +1,14 @@
 {
   "expo": {
-    "name": "AfterParty",
-    "slug": "afterparty",
+    "name": "PhotoDump",
+    "slug": "photodump",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "afterparty",
+    "scheme": "photodump",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
-      "bundleIdentifier": "in.afterparty.app",
+      "bundleIdentifier": "in.photodump.app",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Pick photos to add to your event album.",
         "NSCameraUsageDescription": "Take photos for your event album.",
@@ -25,7 +24,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "in.afterparty.app"
+      "package": "in.photodump.app"
     },
     "web": {
       "output": "single",

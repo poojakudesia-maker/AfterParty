@@ -38,7 +38,7 @@ export function RecapTab({ e, reload }: TabProps) {
         <H3>Your reels</H3>
         {reels.data.map(x => <Between key={x.id}><T>🎬 {x.photos.length} photos · {x.track?.title}</T><Button small kind="secondary" title="Play" onPress={() => router.push({ pathname: '/event/[id]/reel', params: { id: String(e.id), reel: String(x.id) } })} /></Between>)}
       </Card> : null}
-      {!r.paid ? <Banner action={<Button small title="Upgrade" onPress={() => openPaywall({ reason: 'watermark', eventId: e.id, onSuccess: () => { recap.reload(); reload(); } })} />}>Free reels carry an AfterParty watermark.</Banner> : null}
+      {!r.paid ? <Banner action={<Button small title="Upgrade" onPress={() => openPaywall({ reason: 'watermark', eventId: e.id, onSuccess: () => { recap.reload(); reload(); } })} />}>Free reels carry a PhotoDump watermark.</Banner> : null}
     </Screen>
   );
 }

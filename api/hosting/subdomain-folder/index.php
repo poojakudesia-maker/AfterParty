@@ -1,7 +1,7 @@
 <?php
 
 /*
- * AfterParty API bridge for hosts that can't point a subdomain at afterparty-api/public
+ * PhotoDump API bridge for hosts that can't point a subdomain at afterparty-api/public
  * (Hostinger, and cPanel hosts that only allow folders inside public_html).
  *
  * Put this file and the .htaccess next to it in the subdomain's own folder, e.g.
@@ -24,7 +24,7 @@ for ($dir = __DIR__, $i = 0; $i < 6 && $root === null; $dir = dirname($dir), $i+
 if ($root === null) {
     http_response_code(500);
     header('Content-Type: application/json');
-    echo json_encode(['message' => 'AfterParty is installed but the afterparty-api folder was not found. Extract afterparty-api.zip next to public_html.']);
+    echo json_encode(['message' => 'PhotoDump is installed but the afterparty-api folder was not found. Extract afterparty-api.zip next to public_html.']);
     exit;
 }
 

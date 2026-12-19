@@ -1,4 +1,4 @@
-# AfterParty
+# PhotoDump
 
 Plan the party, invite everyone, then collect every guest's photos in one shared album and turn them into a reel. Built from the clickable prototype, on open-source parts that run on ordinary shared hosting.
 

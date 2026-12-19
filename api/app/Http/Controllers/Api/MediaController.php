@@ -35,7 +35,7 @@ class MediaController extends Controller
         abort_unless($path && $disk->exists($path), 404);
         $headers = ['Cache-Control' => 'private, max-age=3600'];
         if ($r->boolean('download')) {
-            return $disk->download($path, 'afterparty-'.$kind.'-'.$id.'.'.pathinfo($path, PATHINFO_EXTENSION), $headers);
+            return $disk->download($path, 'photodump-'.$kind.'-'.$id.'.'.pathinfo($path, PATHINFO_EXTENSION), $headers);
         }
         return $disk->response($path, null, $headers);
     }

@@ -22,7 +22,7 @@ export default function Welcome() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: ins.top + 12, paddingBottom: ins.bottom + 16, alignItems: 'center' }}>
       <View style={{ width: w, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, alignItems: 'center' }}>
-        <Text style={{ fontSize: 22, fontWeight: '900', color: c.text }}>after<Text style={{ color: c.brand }}>party</Text></Text>
+        <Text style={{ fontSize: 22, fontWeight: '900', color: c.text }}>photo<Text style={{ color: c.brand }}>dump</Text></Text>
         {!last ? <Button kind="ghost" small title="Skip" onPress={() => router.push('/login')} /> : <View />}
       </View>
       <FlatList ref={list} data={CARDS} horizontal pagingEnabled showsHorizontalScrollIndicator={false} style={{ width: w, flexGrow: 0, flex: 1 }}

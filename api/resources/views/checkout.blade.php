@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pay · AfterParty</title>
+<title>Pay · PhotoDump</title>
 <style>
   body{margin:0;font-family:system-ui,sans-serif;background:#110C1A;color:#F7F1FF;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}
   .card{max-width:360px;width:100%}
@@ -29,7 +29,7 @@
   var f = document.getElementById('cb');
   var rzp = new Razorpay({
     key: @json($key), order_id: @json($p->order_id), amount: {{ $p->amount_paise }}, currency: 'INR',
-    name: 'AfterParty', description: @json($label),
+    name: 'PhotoDump', description: @json($label),
     prefill: { name: @json($p->user->name), email: @json($p->user->email) },
     theme: { color: '#B27CFF' },
     handler: function (r) {

@@ -313,12 +313,12 @@ class AfterPartyTest extends TestCase
         $this->get($res['checkout_url'])->assertOk()->assertSee('order_ABC');
         $this->get('/pay/order_ABC')->assertForbidden(); // unsigned link
         $this->post('/pay/callback', ['razorpay_order_id' => 'order_ABC', 'razorpay_payment_id' => 'pay_1', 'razorpay_signature' => 'forged'])
-            ->assertRedirect('afterparty://pay?status=failed&order=order_ABC');
+            ->assertRedirect('photodump://pay?status=failed&order=order_ABC');
         $this->assertSame('free', $e->fresh()->plan);
         $this->postJson('/api/payments/order', ['product' => 'party', 'event_id' => $e->id])->assertJsonPath('order_id', 'order_DEF');
         $sig = hash_hmac('sha256', 'order_DEF|pay_2', 'sekret');
         $this->post('/pay/callback', ['razorpay_order_id' => 'order_DEF', 'razorpay_payment_id' => 'pay_2', 'razorpay_signature' => $sig])
-            ->assertRedirect('afterparty://pay?status=paid&order=order_DEF');
+            ->assertRedirect('photodump://pay?status=paid&order=order_DEF');
         $this->assertSame('party', $e->fresh()->plan);
     }
 
@@ -334,9 +334,9 @@ class AfterPartyTest extends TestCase
             ->assertRedirect('https://party.example/pay-done?status=paid&order=order_WEB');
         // No store app yet: the invite link must not point iOS at an app that isn't installed.
         $this->get('/i/'.$e->invite_token)->assertOk()->assertSee('https://party.example/join/'.$e->invite_token, false)
-            ->assertSee('location.replace', false)->assertDontSee('afterparty://', false);
+            ->assertSee('location.replace', false)->assertDontSee('photodump://', false);
         config(['afterparty.native_app_live' => true]);
-        $this->get('/i/'.$e->invite_token)->assertSee('afterparty://join/'.$e->invite_token, false);
+        $this->get('/i/'.$e->invite_token)->assertSee('photodump://join/'.$e->invite_token, false);
         $this->getJson('/api/events/'.$e->id)->assertJsonPath('invite.message', "I'm planning the party with PhotoDump, so you can RSVP and add your photos to our shared album:");
     }
 }

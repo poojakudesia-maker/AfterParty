@@ -30,7 +30,7 @@ export default function Join() {
 
   if (token === 'paste') return <><Header title="Open an invite" /><Screen footer={<Button title="Open" onPress={() => {
     const m = paste.trim().match(/(?:\/i\/|join\/)?([a-z0-9]{8,32})\/?$/i);
-    if (m) router.replace({ pathname: '/join/[token]', params: { token: m[1].toLowerCase() } }); else toast('That doesn\'t look like an AfterParty link.', { type: 'error' });
+    if (m) router.replace({ pathname: '/join/[token]', params: { token: m[1].toLowerCase() } }); else toast('That doesn\'t look like a PhotoDump link.', { type: 'error' });
   }} />}>
     <H1>Got an invite link?</H1><T muted>Paste the link the host sent you on WhatsApp.</T>
     <Field label="Invite link" value={paste} onChangeText={setPaste} placeholder="https://…/i/ab12cd34ef56" autoCapitalize="none" />

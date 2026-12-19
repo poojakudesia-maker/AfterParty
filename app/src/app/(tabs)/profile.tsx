@@ -54,10 +54,11 @@ export default function Profile() {
       <Card>
         <H3>Your data</H3>
         <Button kind="secondary" title="📦 Export my data" onPress={async () => {
-          try { const data = await api('/me/export'); await shareText('afterparty-export.json', JSON.stringify(data, null, 2)); }
+          try { const data = await api('/me/export'); await shareText('photodump-export.json', JSON.stringify(data, null, 2)); }
           catch (x) { handleError(x); }
         }} />
         <Button kind="ghost" title="Log out" onPress={async () => { await signOut(); router.replace('/welcome'); }} />
+        <Button kind="ghost" title="Privacy policy" onPress={() => router.push('/privacy')} />
         <Button kind="ghost" title="Delete account" onPress={() => router.push('/delete-account')} />
       </Card>
       <View style={{ height: 20 }} />

@@ -46,7 +46,7 @@ export default function ReelScreen() {
       await api(`/events/${e.id}/reels`, { body: { layout, track, hashtags: tags, photo_ids: chosen.map(p => p.id) } });
       await Clipboard.setStringAsync(caption);
       toast('Reel saved. Caption copied for Instagram.', { type: 'success' });
-      await Share.share({ message: caption + '\n\nMade with AfterParty' });
+      await Share.share({ message: caption + '\n\nMade with PhotoDump' });
     } catch (x) { handleError(x, { eventId: e.id }); } finally { setBusy(false); }
   }
 
@@ -57,7 +57,7 @@ export default function ReelScreen() {
       <Button title="Save & share" loading={busy} onPress={saveAndShare} style={{ flex: 1 }} />
     </Row>}>
       <ReelPreview photos={chosen} layout={layout} watermark={watermark} title={e.name} tags={tags} />
-      {watermark ? <Banner action={<Button small title="Remove" onPress={() => openPaywall({ reason: 'watermark', eventId: e.id, onSuccess: ev.reload })} />}>Free reels carry an AfterParty watermark.</Banner> : null}
+      {watermark ? <Banner action={<Button small title="Remove" onPress={() => openPaywall({ reason: 'watermark', eventId: e.id, onSuccess: ev.reload })} />}>Free reels carry an PhotoDump watermark.</Banner> : null}
       {chosen.length < 5 ? <Banner tone="warn">Reels look best with 5 or more photos. You've picked {chosen.length}.</Banner> : null}
       <H3>Layout</H3>
       <Chips>{(catalog?.layouts ?? []).map(l => <Chip key={l.id} label={l.name} selected={layout === l.id} onPress={() => setLayout(l.id)} />)}</Chips>
@@ -103,6 +103,6 @@ function ReelPreview({ photos, layout, watermark, title, tags }: { photos: Photo
       <Text style={{ color: '#fff', fontWeight: '900', textShadowColor: '#000', textShadowRadius: 4 }} numberOfLines={1}>{title}</Text>
       <Text style={{ color: '#fff', fontSize: 10, textShadowColor: '#000', textShadowRadius: 4 }} numberOfLines={1}>{tags.join(' ')}</Text>
     </View>
-    {watermark ? <Text style={{ position: 'absolute', top: 10, right: 10, color: 'rgba(255,255,255,0.85)', fontWeight: '900', fontSize: 11 }}>afterparty</Text> : null}
+    {watermark ? <Text style={{ position: 'absolute', top: 10, right: 10, color: 'rgba(255,255,255,0.85)', fontWeight: '900', fontSize: 11 }}>photodump</Text> : null}
   </View>;
 }

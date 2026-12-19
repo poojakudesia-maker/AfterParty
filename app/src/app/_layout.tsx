@@ -18,7 +18,7 @@ import { safeNext } from '@/lib/nav';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 /** Screens anyone can open without an account. */
-const PUBLIC = new Set(['welcome', 'login', 'forgot', 'join', 'index', 'pay-done']);
+const PUBLIC = new Set(['welcome', 'login', 'forgot', 'join', 'index', 'pay-done', 'privacy', 'delete-account']);
 
 // In the browser, Razorpay's popup lands on /pay-done; this hands the result back to the page that opened it.
 WebBrowser.maybeCompleteAuthSession();

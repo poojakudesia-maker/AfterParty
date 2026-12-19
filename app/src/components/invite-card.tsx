@@ -56,7 +56,7 @@ export const InviteCard = forwardRef<ViewRef, Props>(function InviteCard({ tpl, 
     {T({ fontSize: s(13), color, fontFamily: fonts.display.startsWith('Monoton') ? fonts.body : fonts.display }, time, 1)}
     {T({ fontSize: s(10.5), color, opacity: 0.9 }, venue, 2)}
   </View>;
-  const rsvp = (color = pal.ink) => T({ fontSize: s(8), letterSpacing: s(1.6), color, opacity: 0.75 }, 'RSVP ON AFTERPARTY', 1);
+  const rsvp = (color = pal.ink) => T({ fontSize: s(8), letterSpacing: s(1.6), color, opacity: 0.75 }, 'RSVP ON PHOTODUMP', 1);
   const big = bigMark(title, e);
   const narrow = fonts.display.startsWith('BebasNeue') ? 0.62 : fonts.display.startsWith('Monoton') ? 1.15 : 0.82; // width of one character, per point
   const bigSize = Math.min(140, 250 / Math.max(1, [...big].length * narrow));

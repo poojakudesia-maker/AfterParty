@@ -33,7 +33,7 @@ export default function Login() {
       } else {
         const res = await api<{ token: string; user: Me }>('/auth/' + mode, { body: mode === 'register' ? { name, email, password } : { email, password } });
         await signIn(res.token, res.user);
-        toast(mode === 'register' ? 'Welcome to AfterParty 🎉' : 'Welcome back, ' + res.user.name.split(' ')[0], { type: 'success' });
+        toast(mode === 'register' ? 'Welcome to PhotoDump 🎉' : 'Welcome back, ' + res.user.name.split(' ')[0], { type: 'success' });
       }
       const next = safeNext(params.next);
       // Back to the screen they came from (the invite) instead of stacking a second copy of it.
@@ -57,6 +57,7 @@ export default function Login() {
         <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" error={fe('email')} />
         <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete={mode === 'login' ? 'current-password' : 'new-password'} textContentType={mode === 'login' ? 'password' : 'newPassword'} error={fe('password')} onSubmitEditing={submit} returnKeyType="go" hint={mode === 'register' ? 'At least 8 characters.' : undefined} />
         {mode === 'login' ? <Button kind="ghost" small title="Forgot password?" onPress={() => router.push({ pathname: '/forgot', params: { email } })} /> : null}
+        {mode === 'register' ? <Button kind="ghost" small title="By signing up you agree to our privacy policy" onPress={() => router.push('/privacy')} /> : null}
       </Screen>
     </>
   );

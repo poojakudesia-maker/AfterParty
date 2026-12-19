@@ -30,7 +30,7 @@ With SSH or cPanel's Terminal:
 
 ```bash
 cd ~
-git clone https://github.com/poojakudesia-maker/AfterParty.git afterparty-src
+git clone https://github.com/poojakudesia-maker/PhotoDump.git afterparty-src
 cp -r afterparty-src/api ~/afterparty-api
 cd ~/afterparty-api
 composer install --no-dev --optimize-autoloader

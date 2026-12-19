@@ -1,4 +1,4 @@
-# Browser build of AfterParty: send every unknown path to index.html so links like /join/abc work.
+# Browser build of PhotoDump: send every unknown path to index.html so links like /join/abc work.
 Options -MultiViews
 RewriteEngine On
 RewriteCond %{HTTPS} off

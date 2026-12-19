@@ -1716,21 +1716,21 @@
       "#ShaadiSeason",
       "#BandBaajaBaraat",
       "#DesiWedding",
-      "#AfterPartyReel",
+      "#PhotoDumpReel",
       "#WeddingDiaries"
     ],
     "birthday": [
       "#BirthdayDump",
       "#PhotoDump",
-      "#AfterPartyReel"
+      "#PhotoDumpReel"
     ],
     "party": [
       "#FestiveDump",
       "#PartyDump",
-      "#AfterPartyReel"
+      "#PhotoDumpReel"
     ],
     "other": [
-      "#AfterPartyReel",
+      "#PhotoDumpReel",
       "#PhotoDump",
       "#GoodTimes"
     ]

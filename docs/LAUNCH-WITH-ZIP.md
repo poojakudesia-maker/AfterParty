@@ -1,4 +1,4 @@
-# Launch AfterParty from two zip files
+# Launch PhotoDump from two zip files
 
 You upload two zips to your hosting:
 

@@ -57,15 +57,16 @@ class MeController extends ApiController
             'events_hosted' => Event::where('host_id', $u->id)->get(['id', 'name', 'type', 'starts_at', 'venue_name', 'venue_area', 'plan']),
             'events_joined' => $u->hasMany(\App\Models\EventGuest::class)->with('event:id,name,starts_at')->get()->map(fn ($g) => ['event' => $g->event?->name, 'rsvp' => $g->rsvp]),
             'photos' => Photo::where('user_id', $u->id)->get(['id', 'event_id', 'kind', 'privacy', 'bytes', 'created_at']),
-        ], 200, ['Content-Disposition' => 'attachment; filename="afterparty-export.json"']);
+        ], 200, ['Content-Disposition' => 'attachment; filename="photodump-export.json"']);
     }
 
     /** Typed confirmation + password. Removes hosted events, photos and files. */
     public function destroy(Request $r, ImageService $img)
     {
-        $r->validate(['password' => ['required'], 'confirm' => ['required', 'in:DELETE']], ['confirm.in' => 'Type DELETE to confirm.']);
         $u = $r->user();
-        if (! Hash::check($r->password, $u->password)) throw ValidationException::withMessages(['password' => 'That password isn\'t right.']);
+        // Guests who RSVP'd with a phone number have no password; typing DELETE is their confirmation.
+        $r->validate(['password' => [$u->is_guest ? 'nullable' : 'required'], 'confirm' => ['required', 'in:DELETE']], ['confirm.in' => 'Type DELETE to confirm.']);
+        if (! $u->is_guest && ! Hash::check($r->password, $u->password)) throw ValidationException::withMessages(['password' => 'That password isn\'t right.']);
         Photo::withTrashed()->where('user_id', $u->id)->orWhereIn('event_id', Event::where('host_id', $u->id)->pluck('id'))->get()
             ->each(fn ($p) => $img->delete($p->original_path, $p->web_path, $p->thumb_path));
         $img->delete($u->avatar_path);
