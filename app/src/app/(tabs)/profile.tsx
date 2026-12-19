@@ -59,6 +59,7 @@ export default function Profile() {
         }} />
         <Button kind="ghost" title="Log out" onPress={async () => { await signOut(); router.replace('/welcome'); }} />
         <Button kind="ghost" title="Privacy policy" onPress={() => router.push('/privacy')} />
+        <Button kind="ghost" title="Terms of use" onPress={() => router.push('/terms')} />
         <Button kind="ghost" title="Delete account" onPress={() => router.push('/delete-account')} />
       </Card>
       <View style={{ height: 20 }} />
