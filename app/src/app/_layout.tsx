@@ -69,7 +69,7 @@ function Gate() {
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   const { c, dark } = useApp(); const { width } = useWindowDimensions();
   if (!isWideWeb(width)) return <View style={{ flex: 1, backgroundColor: c.bg }}>{children}</View>;
-  return <View style={{ flex: 1, backgroundColor: dark ? '#07040C' : '#E4DAF2', alignItems: 'center' }}>
+  return <View style={{ flex: 1, backgroundColor: dark ? '#0A0418' : '#E6DCFA', alignItems: 'center' }}>
     <View style={{ flex: 1, width: PHONE_WIDTH, backgroundColor: c.bg, overflow: 'hidden', borderLeftWidth: 1, borderRightWidth: 1, borderColor: c.line, boxShadow: '0 0 40px rgba(0,0,0,0.18)' }}>{children}</View>
   </View>;
 }

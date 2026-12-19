@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, Image, Text, View } from 'react-native';
 import { useFrame } from '@/lib/frame';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,7 +22,10 @@ export default function Welcome() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: ins.top + 12, paddingBottom: ins.bottom + 16, alignItems: 'center' }}>
       <View style={{ width: w, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, alignItems: 'center' }}>
-        <Text style={{ fontSize: 22, fontWeight: '900', color: c.text }}>photo<Text style={{ color: c.brand }}>dump</Text></Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Image source={require('../../assets/images/logo-192.png')} style={{ width: 40, height: 40 }} accessibilityIgnoresInvertColors />
+          <Text style={{ fontSize: 22, fontWeight: '900', color: c.text }}>photo<Text style={{ color: c.brand }}>dump</Text></Text>
+        </View>
         {!last ? <Button kind="ghost" small title="Skip" onPress={() => router.push('/login')} /> : <View />}
       </View>
       <FlatList ref={list} data={CARDS} horizontal pagingEnabled showsHorizontalScrollIndicator={false} style={{ width: w, flexGrow: 0, flex: 1 }}

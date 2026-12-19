@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/lib/api';
@@ -20,7 +20,10 @@ export default function Home() {
   </Banner> : null;
 
   const top = <Between style={{ paddingTop: ins.top + 6, paddingHorizontal: 16, paddingBottom: 4, backgroundColor: c.bg }}>
-    <Text style={{ fontSize: 22, fontWeight: '900', color: c.text }}>after<Text style={{ color: c.brand }}>party</Text></Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <Image source={require('../../../assets/images/logo-192.png')} style={{ width: 34, height: 34 }} accessibilityIgnoresInvertColors />
+      <Text style={{ fontSize: 22, fontWeight: '900', color: c.text }}>photo<Text style={{ color: c.brand }}>dump</Text></Text>
+    </View>
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
       {me && me.planner.status !== 'none' ? <IconButton label="Planner dashboard" icon="💼" onPress={() => router.push('/planner')} /> : null}
       <Pressable accessibilityRole="button" accessibilityLabel="Profile" onPress={() => router.push('/profile')} style={{ padding: 6 }}><Avatar name={me?.name} url={me?.avatar_url} size={32} /></Pressable>

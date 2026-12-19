@@ -19,7 +19,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     /** Mirrors the column defaults so freshly created users read the same as loaded ones. */
-    protected $attributes = ['default_privacy' => 'everyone', 'theme' => 'dark', 'planner_status' => 'none', 'failed_logins' => 0];
+    protected $attributes = ['default_privacy' => 'everyone', 'theme' => 'system', 'planner_status' => 'none', 'failed_logins' => 0];
 
     protected function casts(): array
     {

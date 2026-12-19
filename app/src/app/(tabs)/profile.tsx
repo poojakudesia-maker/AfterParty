@@ -39,7 +39,7 @@ export default function Profile() {
       </Card>
       <Card>
         <H3>Theme</H3>
-        <Seg label="Theme" value={me.theme} onChange={v => patch({ theme: v })} options={[['dark', '🌙 Dark'], ['light', '☀️ Light']]} />
+        <Seg label="Theme" value={me.theme} onChange={v => patch({ theme: v })} options={[['system', '📱 Auto'], ['dark', '🌙 Dark'], ['light', '☀️ Light']]} />
       </Card>
       <Card>
         <H3>Notifications</H3>

@@ -19,7 +19,7 @@ class MeController extends ApiController
         $data = $r->validate([
             'name' => ['sometimes', 'string', 'min:2', 'max:60'],
             'default_privacy' => ['sometimes', 'in:everyone,only_me'],
-            'theme' => ['sometimes', 'in:dark,light'],
+            'theme' => ['sometimes', 'in:system,dark,light'],
             'notify' => ['sometimes', 'array'],
             'notify.*' => ['boolean'],
         ]);

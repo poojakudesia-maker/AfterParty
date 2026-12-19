@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { useApp } from '@/lib/app-state';
+import { useApp, useColors } from '@/lib/app-state';
 import { plural } from '@/lib/format';
 import { useUploads, UploadItem } from '@/lib/uploads';
 import { AccountNeeded } from '@/components/account-needed';
@@ -18,6 +18,7 @@ export default function UploadGate() {
 }
 
 function Upload() {
+  const c = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
   const eventId = Number(id);
   const { me, toast, offline, openPaywall } = useApp(); const router = useRouter();
@@ -65,7 +66,7 @@ function Upload() {
           </Between>
           <Progress value={mine.length ? (done + mine.filter(x => x.status === 'uploading').reduce((n, x) => n + x.progress, 0)) / mine.length : 0} />
           {mine.map(x => <Row key={x.id} style={{ paddingVertical: 4 }}>
-            <View style={{ width: 56, height: 56, borderRadius: 10, overflow: 'hidden', backgroundColor: '#261C35' }}>
+            <View style={{ width: 56, height: 56, borderRadius: 10, overflow: 'hidden', backgroundColor: c.surface2 }}>
               <Image source={{ uri: x.uri }} style={{ width: 56, height: 56 }} contentFit="cover" />
               {x.kind === 'video' ? <Text style={{ position: 'absolute', bottom: 2, right: 4, color: '#fff', fontSize: 10, fontWeight: '800' }}>▶ {x.duration ? Math.round(x.duration / 1000) + 's' : ''}</Text> : null}
             </View>

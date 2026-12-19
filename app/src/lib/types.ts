@@ -5,7 +5,7 @@ export type Status = 'upcoming' | 'live' | 'past';
 export interface UserLite { id: number; name: string; avatar_url: string | null }
 export interface Planner { status: 'none' | 'trial' | 'active' | 'expired'; ends_at: string | null; days_left: number }
 export interface Me extends UserLite {
-  email: string | null; is_guest?: boolean; phone?: string | null; default_privacy: 'everyone' | 'only_me'; theme: 'dark' | 'light';
+  email: string | null; is_guest?: boolean; phone?: string | null; default_privacy: 'everyone' | 'only_me'; theme: 'system' | 'dark' | 'light';
   notify: { uploads: boolean; reveal: boolean; rsvps: boolean; reminders: boolean };
   planner: Planner;
 }

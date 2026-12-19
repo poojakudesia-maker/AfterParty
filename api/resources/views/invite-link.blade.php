@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $e ? ($e->invite_title ?? $e->name) : 'Invite not found' }} · PhotoDump</title>
 @if($e)<meta property="og:title" content="{{ $e->invite_title ?? $e->name }} 🎉"><meta property="og:description" content="{{ $e->starts_at->timezone('Asia/Kolkata')->format('D, j M · g:i A') }}@if($e->venue_name) · {{ $e->venue_name }}@endif. RSVP and add your photos to the shared album.">@endif
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#110C1A;color:#F7F1FF;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}a{display:block;min-height:50px;line-height:50px;border-radius:999px;background:#B27CFF;color:#14061F;font-weight:700;text-decoration:none;margin-top:16px}a.alt{background:transparent;border:2px solid #FFC93C;color:#FFC93C}p{color:#D6CAE6}</style>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#140A26;color:#F6F1FF;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}a{display:block;min-height:50px;line-height:50px;border-radius:999px;background:#A98BFF;color:#170833;font-weight:700;text-decoration:none;margin-top:16px}a.alt{background:transparent;border:2px solid #A4F25A;color:#A4F25A}p{color:#D5C8EE}</style>
 </head>
 <body><div style="max-width:360px;width:100%">
 @if($e)

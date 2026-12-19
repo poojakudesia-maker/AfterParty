@@ -133,7 +133,7 @@ export function Avatar({ name, url, size = 32, ring }: { name?: string | null; u
   const c = useColors();
   const hue = ((name || '?').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) * 37) % 360;
   return <View accessibilityLabel={name ?? undefined} style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: `hsl(${hue},70%,62%)`, alignItems: 'center', justifyContent: 'center', borderWidth: ring ? 2 : 0, borderColor: c.bg }}>
-    {url ? <Image source={{ uri: url }} style={{ width: size, height: size }} /> : <Text style={{ color: '#14061F', fontWeight: '800', fontSize: size * 0.38 }}>{initials(name)}</Text>}
+    {url ? <Image source={{ uri: url }} style={{ width: size, height: size }} /> : <Text style={{ color: '#170833', fontWeight: '800', fontSize: size * 0.38 }}>{initials(name)}</Text>}
   </View>;
 }
 

@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import * as WebBrowser from 'expo-web-browser';
 import { api, ApiError, appendFile, upload } from '@/lib/api';
-import { useApp } from '@/lib/app-state';
+import { useApp, useColors } from '@/lib/app-state';
 import { shareCardImage, shareImageUrl } from '@/lib/capture';
 import { fmtDate, fmtTime, fromInputs, moneyIn, plural, toDateInput } from '@/lib/format';
 import { useFrame } from '@/lib/frame';
@@ -34,6 +34,7 @@ async function openLink(url: string) {
 
 /* ======================= Games ======================= */
 export function GamesTab({ e, go }: TabProps) {
+  const c = useColors();
   const plan = usePlan(e.id);
   const { catalog, toast, handleError } = useApp();
   const [cat, setCat] = useState('all');
@@ -112,7 +113,7 @@ export function GamesTab({ e, go }: TabProps) {
             {how.need ? <Card tone="sun"><Small>🧺 <Text style={{ fontWeight: '800' }}>You'll need:</Text> {how.need}</Small></Card> : null}
             <H3>How to play</H3>
             {how.how.map((step, i) => <Row key={i} style={{ alignItems: 'flex-start' }} gap={10}>
-              <View style={{ width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(178,124,255,0.2)' }}><Text style={{ fontWeight: '900', color: '#B27CFF' }}>{i + 1}</Text></View>
+              <View style={{ width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: c.brandSoft }}><Text style={{ fontWeight: '900', color: c.brand }}>{i + 1}</Text></View>
               <T style={{ flex: 1 }}>{step}</T>
             </Row>)}
             <Button kind="ghost" title="▶️ Watch how it's played" onPress={() => openLink('https://www.youtube.com/results?search_query=' + encodeURIComponent(how.name + ' party game how to play'))} />

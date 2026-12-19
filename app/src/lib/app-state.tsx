@@ -80,7 +80,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Catalog may fail on first launch offline; retry when we come back.
   useEffect(() => { if (!offline && !catalog && ready) api<Catalog>('/catalog').then(setCatalog).catch(() => {}); }, [offline, catalog, ready]);
 
-  const dark = (me?.theme ?? (scheme === 'light' ? 'light' : 'dark')) === 'dark';
+  const pref = me?.theme ?? 'system';
+  const dark = pref === 'system' ? scheme !== 'light' : pref === 'dark';
   const c = dark ? palettes.dark : palettes.light;
 
   useEffect(() => {

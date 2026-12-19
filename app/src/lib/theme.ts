@@ -1,18 +1,19 @@
-/** "Royal night" palette: royal purple with gold accents. Every text colour passes WCAG AA on the surfaces it sits on. */
+/** "Party pop" palette taken from the PhotoDump logo: electric violet, neon lime, hot pink and sky blue.
+ * Every text colour passes WCAG AA on the surfaces it sits on. */
 export const palettes = {
   dark: {
-    bg: '#110C1A', surface: '#1B1427', surface2: '#261C35', line: '#3A2D4D',
-    text: '#F7F1FF', text2: '#D6CAE6', text3: '#A898BC',
-    brand: '#B27CFF', brandInk: '#14061F', brandSoft: 'rgba(178,124,255,0.18)',
-    sun: '#FFC93C', sunInk: '#231700', hot: '#FF5C93', mint: '#3DDC97', sky: '#6EC8FF',
-    danger: '#FF7A7A', overlay: 'rgba(8,4,14,0.74)',
+    bg: '#140A26', surface: '#1E1236', surface2: '#2A1A4A', line: '#3E2A66',
+    text: '#F6F1FF', text2: '#D5C8EE', text3: '#A796C8',
+    brand: '#A98BFF', brandInk: '#170833', brandSoft: 'rgba(169,139,255,0.18)',
+    sun: '#A4F25A', sunInk: '#0E1A00', hot: '#FF5CAE', mint: '#3DDC97', sky: '#5FD4FF',
+    danger: '#FF7A7A', overlay: 'rgba(10,4,22,0.74)',
   },
   light: {
-    bg: '#FBF7FF', surface: '#FFFFFF', surface2: '#F1E9FC', line: '#DDD0EF',
-    text: '#1C1228', text2: '#4F4162', text3: '#6D5E82',
-    brand: '#6B21D6', brandInk: '#FFFFFF', brandSoft: 'rgba(107,33,214,0.10)',
-    sun: '#FFC93C', sunInk: '#231700', hot: '#C2185B', mint: '#0F7A4F', sky: '#1565C0',
-    danger: '#B3261E', overlay: 'rgba(28,18,40,0.55)',
+    bg: '#F8F5FF', surface: '#FFFFFF', surface2: '#EFE8FF', line: '#DCD0F5',
+    text: '#1A0F33', text2: '#4A3B6B', text3: '#6A5B8C',
+    brand: '#6D28D9', brandInk: '#FFFFFF', brandSoft: 'rgba(109,40,217,0.10)',
+    sun: '#A4F25A', sunInk: '#0E1A00', hot: '#C2187A', mint: '#0F7A4F', sky: '#0B65B8',
+    danger: '#B3261E', overlay: 'rgba(26,15,51,0.55)',
   },
 };
 export type Palette = typeof palettes.dark;
