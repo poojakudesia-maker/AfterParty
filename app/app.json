@@ -24,7 +24,17 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "in.photodump.app"
+      "package": "in.photodump.app",
+      "blockedPermissions": [
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.WRITE_CONTACTS"
+      ]
     },
     "web": {
       "output": "single",
@@ -62,13 +72,7 @@
       [
         "expo-notifications",
         {
-          "color": "#B27CFF"
-        }
-      ],
-      [
-        "expo-media-library",
-        {
-          "savePhotosPermission": "Save photos from the album to your phone."
+          "color": "#7A44E6"
         }
       ],
       "@react-native-community/datetimepicker"
